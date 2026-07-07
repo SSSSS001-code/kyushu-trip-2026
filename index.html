@@ -258,11 +258,11 @@
     </div>
     <div class="info-card">
       <h3>🚗 7/15 ~ 7/26　租車自駕(共12天)</h3>
-      <p>5人座房車,7/15 於福岡取車,一路自駕經下關、北九州、由布院、阿蘇、熊本、長崎、佐世保、柳川、太宰府,7/26 晚間於福岡市區還車。日本靠左行駛,山區路段(阿蘇、高千穗)建議白天行駛,國際駕照需與台灣駕照正本併同攜帶。</p>
+      <p>Budget租車,セダン房車、AT、禁煙車,已含車用導航、ETC車載器、免責補償。7/15 09:00於博多駅前店(福岡市博多区博多駅前1丁目22-1,092-418-1107)取車,一路自駕經下關、北九州、由布院、阿蘇、熊本、長崎、佐世保、柳川、太宰府,7/26 18:00於同店還車。日本靠左行駛,山區路段(阿蘇、高千穗)建議白天行駛,國際駕照需與台灣駕照正本併同攜帶。</p>
     </div>
     <div class="info-card">
       <h3>⛴️ 7/23　渡輪(含車)</h3>
-      <p>熊本港 → 島原港,航程約30分鐘,含車渡輪費約 ¥5,000(4人份)。</p>
+      <p>熊本港 → 島原港,航程約30分鐘,含車渡輪費估算約 ¥9,000(5m以下普通車含駕駛1人¥4,500+其餘3位大人各¥1,500,單程,依熊本フェリー官網公告運費)。</p>
     </div>
     <div class="info-card">
       <h3>🚗 7/27　單日加租車</h3>
@@ -349,15 +349,15 @@ function mapBtn(q){
 const DAYS = [
 {d:1,date:"7/14 (二)",title:"抵達福岡・博多市區",cost:15000,loc:"博多",
  hotel:{name:"APA博多站前2丁目",q:"APA博多站前2丁目"},
- alert:null,
+ alert:"機票訂位代號:EOV5TG(星宇航空 JX840/JX841)",
  items:[
-  {time:"09:35",desc:"桃園機場起飛(星宇航空)",tags:["✈️ 飛機"]},
-  {time:"13:05",desc:"抵達福岡機場",tags:[]},
+  {time:"09:35",desc:"桃園機場起飛(星宇航空 JX840,桃園機場第1航廈)",tags:["✈️ 飛機","飛行2小時30分"]},
+  {time:"13:05",desc:"抵達福岡機場(國際航廈)",tags:[]},
   {time:"13:30",desc:"福岡機場國際線 → 博多車站",tags:["🚇 地鐵","約¥1,040/4人"]},
   {time:"14:30",desc:"櫛田神社參拜(博多總鎮守)",tags:["步行","免費"],map:"櫛田神社 福岡"},
   {time:"15:30",desc:"博多運河城 Canal City 逛街",tags:["步行"],map:"博多運河城"},
   {time:"17:00",desc:"住吉神社參拜",tags:["步行/地鐵"],map:"住吉神社 福岡"},
-  {time:"18:30",desc:"博多車站晚餐(一蘭、牛腸鍋等)",tags:["約¥1,200/人"]},
+  {time:"18:30",desc:"博多車站晚餐(一蘭等)",tags:["約¥1,200/人"]},
   {time:"19:30",desc:"入住飯店",tags:[]}
  ]},
 {d:2,date:"7/15 (三)",title:"博多祇園山笠祭・小倉城・皿倉山夜景",cost:18000,loc:"小倉",
@@ -368,8 +368,8 @@ const DAYS = [
   {time:"05:00",desc:"抵達「東長寺~吳服町交差點」路段卡位,觀賞追い山笠隊伍經過",tags:["步行約8分","免費","隊伍陸續通過至約07:00"],map:"東長寺 福岡"},
   {time:"07:00",desc:"早餐/回飯店稍作休息",tags:[]},
   {time:"09:00",desc:"領取租賃汽車(5人座房車)",tags:["約¥8,000~10,000/天起"]},
-  {time:"10:30",desc:"午餐",tags:["約¥1,200/人"]},
-  {time:"12:00",desc:"前往小倉",tags:["自駕 40分","高速約¥1,500"]},
+  {time:"10:30",desc:"前往小倉",tags:["自駕 40分","高速約¥1,500"]},
+  {time:"11:30",desc:"午餐(小倉城周邊)",tags:["約¥1,200/人"]},
   {time:"13:00",desc:"小倉城參觀",tags:["門票約¥350/人"],map:"小倉城"},
   {time:"15:00",desc:"回飯店休息",tags:[]},
   {time:"18:00",desc:"皿倉山纜車看夜景(新日本三大夜景)",tags:["自駕 20分","來回約¥1,200/人"],map:"皿倉山ケーブルカー"},
@@ -392,10 +392,12 @@ const DAYS = [
  items:[
   {time:"08:30",desc:"退房出發",tags:["自駕"]},
   {time:"10:00",desc:"進擊的巨人博物館(日田市)",tags:["自駕 1.5hr","門票約¥1,000/人"],map:"進撃の巨人展 日田市"},
-  {time:"12:30",desc:"大山水壩午餐、參觀(可領水壩卡)",tags:["自駕","免費"],map:"大山ダム 日田市"},
-  {time:"14:00",desc:"前往由布院",tags:["自駕 1hr"]},
-  {time:"15:00",desc:"由布院散策、甜點下午茶",tags:["步行","約¥800/人"],map:"湯布院"},
-  {time:"16:30",desc:"前往別府入住",tags:["自駕 20分"]},
+  {time:"12:00",desc:"午餐、豆田町商店街散策(江戶老街)",tags:["自駕","約¥1,200/人"],map:"豆田町商店街 日田市"},
+  {time:"13:30",desc:"大山水壩參觀(可領水壩卡)",tags:["自駕","免費"],map:"大山ダム 日田市"},
+  {time:"14:30",desc:"前往由布院",tags:["自駕 1hr"]},
+  {time:"15:30",desc:"由布院散策、甜點下午茶",tags:["步行","約¥800/人"],map:"湯布院"},
+  {time:"17:00",desc:"前往別府",tags:["自駕 20分"]},
+  {time:"17:30",desc:"入住",tags:[]},
   {time:"備用",desc:"九重夢大吊橋(視時間彈性安排)",tags:["自駕 40分","門票約¥500/人"],map:"九重夢大吊橋"}
  ]},
 {d:5,date:"7/18 (六)",title:"大分水族館・美術館・別府地獄溫泉",cost:18000,loc:"別府",
@@ -437,11 +439,11 @@ const DAYS = [
  hotel:{name:"東橫inn 熊本城通町筋",q:"東横INN熊本城通町筋"},
  alert:null,
  items:[
-  {time:"09:30",desc:"前往熊本(途經菊陽町)",tags:["自駕 1hr"]},
-  {time:"10:30",desc:"台積電熊本廠(JASM)外觀拍照",tags:["自駕","僅外觀,不開放進入"],map:"Haramizu, Kikuyo, Kikuchi District, Kumamoto 869-1102"},
-  {time:"11:15",desc:"前往熊本市區",tags:["自駕 30分"]},
-  {time:"12:00",desc:"熊本城(武者返石牆)",tags:["門票約¥800/人"],map:"熊本城"},
-  {time:"13:30",desc:"午餐",tags:["約¥1,200/人"]},
+  {time:"09:00",desc:"前往熊本(途經菊陽町)",tags:["自駕 1hr"]},
+  {time:"10:00",desc:"台積電熊本廠(JASM)外觀拍照",tags:["自駕","僅外觀,不開放進入"],map:"Haramizu, Kikuyo, Kikuchi District, Kumamoto 869-1102"},
+  {time:"10:45",desc:"前往熊本市區",tags:["自駕 30分"]},
+  {time:"11:30",desc:"熊本城(武者返石牆)",tags:["門票約¥800/人"],map:"熊本城"},
+  {time:"13:00",desc:"午餐",tags:["約¥1,200/人"]},
   {time:"14:30",desc:"下通商店街逛街",tags:["步行"],map:"下通商店街 熊本"},
   {time:"18:00",desc:"晚餐、入住",tags:[]}
  ]},
@@ -455,12 +457,12 @@ const DAYS = [
   {time:"17:00",desc:"返回熊本市區",tags:["自駕"]},
   {time:"18:30",desc:"晚餐、入住",tags:[]}
  ]},
-{d:10,date:"7/23 (四)",title:"島原・渡輪・長崎出島・稻佐山夜景",cost:22000,loc:"長崎",
+{d:10,date:"7/23 (四)",title:"島原・渡輪・長崎出島・稻佐山夜景",cost:26000,loc:"長崎",
  hotel:{name:"LUKE廣場飯店",q:"LUKEプラザホテル 長崎"},
  alert:null,
  items:[
   {time:"08:00",desc:"前往熊本港搭渡輪",tags:["自駕"]},
-  {time:"09:00",desc:"熊本港 → 島原港",tags:["⛴️ 渡輪 30分","約¥5,000/4人"],map:"島原港"},
+  {time:"09:00",desc:"熊本港 → 島原港",tags:["⛴️ 渡輪 30分","約¥9,000(車+4人,單程)"],map:"島原港"},
   {time:"10:00",desc:"島原市區觀光、流水素麵午餐",tags:["自駕/步行","約¥1,000/人"],map:"島原そうめん流し"},
   {time:"13:00",desc:"前往長崎",tags:["自駕 1.5hr"]},
   {time:"15:00",desc:"出島參觀",tags:["自駕","門票約¥520/人"],map:"出島 長崎"},
@@ -489,8 +491,8 @@ const DAYS = [
   {time:"18:00",desc:"晚餐、入住",tags:[]}
  ]},
 {d:13,date:"7/26 (日)",title:"柳川遊船・太宰府天滿宮・還車",cost:16000,loc:"太宰府",
- hotel:{name:"Best Western Plus 福岡天神",q:"Best Western Plus 福岡天神"},
- alert:"這是租車最後一天,還車建議抓在18:00前完成,記得檢查是否有刮傷、確認油量加滿,避免額外收費。梅枝餅、一蘭五角碗紀念可視現場時間彈性安排,不特別排入時間軸。",
+ hotel:{name:"Best Western Plus 福岡天神南",q:"Best Western Plus 福岡天神南"},
+ alert:"還車:Budget租車 博多駅前店(福岡市博多区博多駅前1丁目22-1,092-418-1107),訂單時間為18:00,記得檢查是否有刮傷、確認油量加滿,避免額外收費。梅枝餅、一蘭五角碗紀念可視現場時間彈性安排,不特別排入時間軸。",
  items:[
   {time:"08:30",desc:"前往柳川",tags:["自駕 1.5hr"]},
   {time:"10:00",desc:"柳川遊船",tags:["約¥1,800/人"],map:"柳川川下り"},
@@ -498,12 +500,12 @@ const DAYS = [
   {time:"14:00",desc:"前往太宰府",tags:["自駕 40分"]},
   {time:"14:30",desc:"太宰府天滿宮參拜",tags:["步行","免費"],map:"太宰府天満宮"},
   {time:"16:00",desc:"駿河屋 GIGA福岡春日店(二手遊戲/動漫周邊)",tags:["自駕 15分","自由消費"],map:"8 Chome-1-3 Noborimachi, Kasuga, Fukuoka 816-0851"},
-  {time:"17:15",desc:"前往福岡市區",tags:["自駕 20分"]},
-  {time:"17:45",desc:"福岡市區還車(租車行程結束)",tags:["自駕"]},
-  {time:"18:15",desc:"晚餐、回飯店",tags:["步行/地鐵"]}
+  {time:"17:00",desc:"前往博多駅前店",tags:["自駕 30分"]},
+  {time:"18:00",desc:"Budget租車 博多駅前店還車(訂單時間)",tags:["自駕"],map:"福岡市博多区博多駅前1丁目22-1"},
+  {time:"18:30",desc:"晚餐、回飯店",tags:["步行/地鐵"]}
  ]},
 {d:14,date:"7/27 (一)",title:"糸島海景・LaLaport福岡鋼彈基地",cost:15000,loc:"糸島",
- hotel:{name:"Best Western Plus 福岡天神",q:"Best Western Plus 福岡天神"},
+ hotel:{name:"Best Western Plus 福岡天神南",q:"Best Western Plus 福岡天神南"},
  alert:"7/26已還車,今天另外加租一日車(約¥5,000/日),上午取車、傍晚還車。",
  items:[
   {time:"09:00",desc:"取車(當日租車)",tags:["約¥5,000/日"]},
@@ -515,32 +517,37 @@ const DAYS = [
   {time:"18:00",desc:"還車",tags:["自駕"]},
   {time:"18:30",desc:"晚餐、回飯店",tags:["步行/地鐵"]}
  ]},
-{d:15,date:"7/28 (二)",title:"大濠公園・天神商圈・大名潮流街",cost:12000,loc:"天神",
- hotel:{name:"Best Western Plus 福岡天神",q:"Best Western Plus 福岡天神"},
+{d:15,date:"7/28 (二)",title:"福岡巨蛋・大濠公園・天神商圈・大名潮流街",cost:13000,loc:"天神",
+ hotel:{name:"Best Western Plus 福岡天神南",q:"Best Western Plus 福岡天神南"},
  alert:null,
  items:[
-  {time:"09:00",desc:"大濠公園散步",tags:["步行","免費"],map:"大濠公園 福岡"},
-  {time:"11:00",desc:"前往藥院/白金一帶(地鐵約15分)",tags:["🚇 地鐵"]},
-  {time:"11:30",desc:"HighTide Store Fukuoka(文具選物店)",tags:["步行","自由消費","11:00開店"],map:"HighTide Store Fukuoka"},
-  {time:"12:30",desc:"午餐",tags:["約¥1,200/人"]},
-  {time:"14:00",desc:"天神百貨商圈逛街購物",tags:["步行/地鐵"],map:"天神 福岡 商店街"},
-  {time:"16:00",desc:"K-SKIT スニーカーショップ SKIT 福岡・大名店",tags:["步行(天神旁)","自由消費"],map:"1 Chome-10-16 Daimyo, Chuo Ward, Fukuoka, 810-0041"},
+  {time:"08:00",desc:"搭地鐵前往唐人町駅,步行至福岡巨蛋",tags:["🚇 地鐵+步行約10分"]},
+  {time:"08:30",desc:"みずほPayPayドーム福岡外觀參觀、拍照",tags:["免費(外觀)"],map:"みずほPayPayドーム福岡"},
+  {time:"09:30",desc:"前往大濠公園",tags:["步行/地鐵約15分"]},
+  {time:"10:00",desc:"大濠公園散步",tags:["步行","免費"],map:"大濠公園 福岡"},
+  {time:"11:30",desc:"前往藥院/白金一帶(地鐵約15分)",tags:["🚇 地鐵"]},
+  {time:"12:00",desc:"HighTide Store Fukuoka(文具選物店)",tags:["步行","自由消費","11:00開店"],map:"HighTide Store Fukuoka"},
+  {time:"13:00",desc:"午餐",tags:["約¥1,200/人"]},
+  {time:"14:30",desc:"天神百貨商圈逛街購物",tags:["步行/地鐵"],map:"天神 福岡 商店街"},
+  {time:"16:00",desc:"まんだらけ 福岡店(動漫/公仔/周邊)",tags:["步行(天神旁)","自由消費"],map:"福岡県福岡市中央区大名2丁目9-5"},
+  {time:"16:45",desc:"K-SKIT スニーカーショップ SKIT 福岡・大名店",tags:["步行(緊鄰まんだらけ)","自由消費"],map:"1 Chome-10-16 Daimyo, Chuo Ward, Fukuoka, 810-0041"},
   {time:"18:00",desc:"屋台晚餐體驗",tags:["約¥2,000/人"],map:"天神屋台 福岡"}
  ]},
 {d:16,date:"7/29 (三)",title:"返程",cost:0,loc:"返程",
  hotel:null,
- alert:null,
+ alert:"機票訂位代號:EOV5TG(星宇航空 JX840/JX841)",
  items:[
   {time:"10:00",desc:"退房、前往機場",tags:["🚇 地鐵","約¥260/人"]},
   {time:"11:00",desc:"機場採買伴手禮",tags:[]},
-  {time:"14:15",desc:"星宇航空福岡 → 桃園",tags:["✈️ 飛機"]}
+  {time:"14:15",desc:"星宇航空 JX841 福岡(國際航廈) → 桃園",tags:["✈️ 飛機","飛行2小時30分"]},
+  {time:"15:45",desc:"抵達桃園機場第1航廈",tags:[]}
  ]}
 ];
 
 const BUDGET = [
- {label:"住宿(15晚,經濟型)",amt:"¥300,000 ~ 360,000",pct:36},
- {label:"租車(7/15~7/26,12天,含保險)",amt:"¥115,000 ~ 135,000",pct:14},
- {label:"7/27 單日加租車",amt:"¥5,000",pct:1},
+ {label:"住宿(15晚,實際訂單金額)",amt:"¥357,608",pct:39},
+ {label:"租車(7/15~7/26,12天,實際訂單)",amt:"¥87,960",pct:10},
+ {label:"7/27 單日加租車(估算)",amt:"約¥5,000",pct:1},
  {label:"油費",amt:"¥35,000 ~ 45,000",pct:5},
  {label:"高速公路過路費",amt:"¥20,000 ~ 25,000",pct:3},
  {label:"餐飲(4人×16天)",amt:"¥250,000 ~ 300,000",pct:30},
@@ -681,7 +688,7 @@ BUDGET.forEach(b=>{
     <div class="budget-row"><span>${b.label}</span><span>${b.amt}</span></div>
     <div class="bar-wrap"><div class="bar-fill" style="width:${b.pct*2.5}%"></div></div>`;
 });
-budgetHtml += `<div class="budget-total"><span>合計預估</span><span>¥795,000 ~ 960,000</span></div>`;
+budgetHtml += `<div class="budget-total"><span>合計預估</span><span>¥825,000 ~ 910,000</span></div>`;
 budgetContainer.innerHTML = budgetHtml;
 
 const dailyList = document.getElementById('dailyBudgetList');
