@@ -6,231 +6,226 @@
 <title>北九州十六日自駕行程</title>
 <style>
   :root{
-    --ink-night:#1B2A4A;
-    --ink-night-deep:#131F38;
-    --paper:#FBF6EC;
-    --paper-warm:#F3EAD8;
-    --torii:#D6452C;
-    --torii-deep:#B8371F;
-    --gold:#E8A33D;
-    --text-light:#F5EFE0;
-    --text-dark:#2B2318;
-    --text-mute:#6B6355;
-    --line:#E4D9C4;
-    --shadow:0 8px 24px rgba(27,42,74,0.12);
+    --bg:#f5f5f7;
+    --surface:#ffffff;
+    --text:#1d1d1f;
+    --text-secondary:#6e6e73;
+    --text-tertiary:#86868b;
+    --accent:#0071e3;
+    --accent-soft:#e8f2fd;
+    --accent-dark:#1d1d1f;
+    --divider:rgba(0,0,0,0.08);
+    --divider-soft:rgba(0,0,0,0.05);
+    --shadow:0 2px 24px rgba(0,0,0,0.06);
+    --amber:#c77c02;
+    --amber-bg:#fdf6e8;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
   body{
-    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-    background:var(--paper);
-    color:var(--text-dark);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang TC","Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
     -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
   }
-  h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC",serif;}
+  h1,h2,h3,.serif{font-family:inherit;}
 
-  /* ---------- seigaiha wave background pattern ---------- */
-  .wave-bg{
-    background-color:var(--ink-night);
-    background-image:
-      radial-gradient(circle at 50% 100%, transparent 24%, var(--ink-night) 25%),
-      radial-gradient(circle at 50% 0%, var(--ink-night-deep) 0 12%, transparent 13%);
-    background-size:34px 17px, 34px 17px;
-    background-position:0 0, 17px 0;
-  }
-
-  /* ---------- header ---------- */
+  /* ---------- header (frosted glass) ---------- */
   header{
     position:sticky; top:0; z-index:30;
-    background:var(--ink-night);
-    color:var(--text-light);
-    padding:14px 18px 16px;
-    box-shadow:var(--shadow);
+    background:rgba(255,255,255,0.78);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    color:var(--text);
+    padding:16px 18px 14px;
+    border-bottom:1px solid var(--divider-soft);
   }
   .brand{
     display:flex; align-items:center; gap:10px;
   }
   .brand svg{flex:0 0 auto;}
   .brand-text h1{
-    margin:0; font-size:17px; font-weight:700; letter-spacing:.5px;
+    margin:0; font-size:17px; font-weight:700; letter-spacing:-0.02em; color:var(--text);
   }
   .brand-text p{
-    margin:2px 0 0; font-size:11px; color:var(--gold); letter-spacing:1px;
+    margin:2px 0 0; font-size:12px; color:var(--text-tertiary); letter-spacing:0;
   }
   .day-scroller{
-    display:flex; gap:8px; overflow-x:auto; margin-top:12px; padding-bottom:2px;
+    display:flex; gap:8px; overflow-x:auto; margin-top:14px; padding-bottom:2px;
     scrollbar-width:none;
   }
   .day-scroller::-webkit-scrollbar{display:none;}
   .day-chip{
     flex:0 0 auto;
     min-width:52px;
-    border-radius:12px;
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.14);
-    color:var(--text-light);
+    border-radius:14px;
+    background:var(--bg);
+    border:1px solid var(--divider);
+    color:var(--text-secondary);
     text-align:center;
-    padding:6px 8px;
+    padding:7px 9px;
     font-size:11px;
     cursor:pointer;
-    transition:all .15s ease;
+    transition:all .2s cubic-bezier(.2,.8,.2,1);
   }
-  .day-chip b{display:block; font-size:14px; font-family:"Noto Serif TC",serif;}
+  .day-chip b{display:block; font-size:14px; font-weight:700; color:var(--text);}
+  .day-chip .loc{display:block; font-size:9.5px; color:var(--text-tertiary); margin-top:1px; letter-spacing:.2px;}
+  .day-chip.active .loc{color:rgba(255,255,255,0.75);}
   .day-chip.active{
-    background:var(--torii);
-    border-color:var(--torii);
-    box-shadow:0 4px 10px rgba(214,69,44,0.4);
+    background:var(--accent-dark);
+    border-color:var(--accent-dark);
   }
+  .day-chip.active b{color:#fff;}
 
   /* ---------- main content ---------- */
   main{
-    padding:16px 16px 96px;
+    padding:20px 16px 100px;
     max-width:560px;
     margin:0 auto;
   }
-  .view{display:none; animation:fadeIn .25s ease;}
+  .view{display:none; animation:fadeIn .3s cubic-bezier(.2,.8,.2,1);}
   .view.active{display:block;}
-  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
 
   .section-title{
     display:flex; align-items:baseline; gap:8px;
-    margin:4px 0 14px;
+    margin:4px 0 16px;
   }
   .section-title .eyebrow{
-    font-size:11px; color:var(--torii); letter-spacing:2px; font-weight:700;
+    font-size:11px; color:var(--accent); letter-spacing:1.5px; font-weight:700; text-transform:uppercase;
   }
   .section-title h2{
-    margin:0; font-size:20px; color:var(--ink-night);
+    margin:0; font-size:22px; font-weight:700; color:var(--text); letter-spacing:-0.02em;
   }
 
   .day-card{
-    background:#fff;
-    border-radius:16px;
-    padding:16px 16px 14px;
-    margin-bottom:16px;
+    background:var(--surface);
+    border-radius:20px;
+    padding:18px 18px 16px;
+    margin-bottom:14px;
     box-shadow:var(--shadow);
-    border:1px solid var(--line);
+    border:1px solid var(--divider-soft);
   }
   .day-card-head{
     display:flex; justify-content:space-between; align-items:flex-start;
-    margin-bottom:10px;
-    padding-bottom:10px;
-    border-bottom:2px dashed var(--line);
+    margin-bottom:12px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--divider);
   }
   .day-card-head .d-num{
-    font-family:"Noto Serif TC",serif;
-    font-size:26px; color:var(--torii); font-weight:700; line-height:1;
+    font-size:26px; color:var(--text); font-weight:700; line-height:1; letter-spacing:-0.02em;
   }
-  .day-card-head .d-date{font-size:11px; color:var(--text-mute); margin-top:2px;}
+  .day-card-head .d-date{font-size:11px; color:var(--text-tertiary); margin-top:3px;}
   .day-card-head .d-title{
-    text-align:right; font-size:14px; font-weight:700; color:var(--ink-night);
+    text-align:right; font-size:14px; font-weight:600; color:var(--text-secondary);
     max-width:62%;
   }
   .alert-box{
-    background:#FFF3E0; border-left:3px solid var(--gold);
-    padding:8px 10px; border-radius:8px; font-size:12.5px; margin-bottom:10px;
-    color:#7A4B0A;
+    background:var(--amber-bg); border-left:3px solid var(--amber);
+    padding:9px 11px; border-radius:10px; font-size:12.5px; margin-bottom:11px;
+    color:#7a5200;
   }
   .timeline-item{
-    display:flex; gap:10px; padding:9px 0;
-    border-bottom:1px solid #F2ECDC;
+    display:flex; gap:10px; padding:10px 0;
+    border-bottom:1px solid var(--divider-soft);
   }
   .timeline-item:last-child{border-bottom:none;}
   .t-time{
-    flex:0 0 48px; font-size:12.5px; font-weight:700; color:var(--ink-night);
-    font-family:"Noto Serif TC",serif;
+    flex:0 0 48px; font-size:12.5px; font-weight:700; color:var(--text);
   }
   .t-body{flex:1;}
-  .t-desc{font-size:13.5px; line-height:1.5; color:var(--text-dark);}
+  .t-desc{font-size:13.5px; line-height:1.5; color:var(--text); font-weight:500;}
   .t-meta{
-    display:flex; flex-wrap:wrap; gap:6px; margin-top:5px;
+    display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;
   }
   .tag{
-    font-size:10.5px; padding:2px 8px; border-radius:20px;
-    background:var(--paper-warm); color:var(--text-mute);
+    font-size:10.5px; padding:3px 9px; border-radius:20px;
+    background:var(--bg); color:var(--text-secondary); font-weight:500;
   }
   .map-btn{
     display:inline-flex; align-items:center; gap:4px;
-    font-size:11px; padding:4px 10px; border-radius:20px;
-    background:var(--torii); color:#fff; text-decoration:none;
-    font-weight:700;
+    font-size:11px; padding:4px 11px; border-radius:20px;
+    background:var(--accent); color:#fff; text-decoration:none;
+    font-weight:600; transition:opacity .15s ease;
   }
+  .map-btn:active{opacity:.7;}
   .map-btn svg{width:11px; height:11px;}
 
   .day-footer{
     display:flex; justify-content:space-between; align-items:center;
-    margin-top:12px; padding-top:10px; border-top:2px dashed var(--line);
+    margin-top:12px; padding-top:12px; border-top:1px solid var(--divider);
     font-size:12.5px;
   }
-  .day-footer .cost{color:var(--torii); font-weight:700;}
+  .day-footer .cost{color:var(--text); font-weight:700;}
   .hotel-link{
-    color:var(--ink-night); text-decoration:none; font-weight:700;
-    border-bottom:1px dotted var(--ink-night);
+    color:var(--accent); text-decoration:none; font-weight:600;
   }
 
   /* ---------- generic list cards (交通/住宿/行李/預算) ---------- */
   .info-card{
-    background:#fff; border-radius:14px; padding:14px 16px;
-    margin-bottom:12px; box-shadow:var(--shadow); border:1px solid var(--line);
+    background:var(--surface); border-radius:18px; padding:16px 18px;
+    margin-bottom:12px; box-shadow:var(--shadow); border:1px solid var(--divider-soft);
   }
-  .info-card h3{margin:0 0 8px; font-size:14.5px; color:var(--ink-night); display:flex; align-items:center; gap:8px;}
-  .info-card p{margin:0; font-size:13px; line-height:1.6; color:var(--text-mute);}
+  .info-card h3{margin:0 0 8px; font-size:14.5px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:8px;}
+  .info-card p{margin:0; font-size:13px; line-height:1.65; color:var(--text-secondary);}
   .badge-num{
-    width:22px; height:22px; border-radius:50%; background:var(--torii); color:#fff;
+    width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff;
     font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center;
     flex:0 0 auto;
   }
 
   .stay-row{
     display:flex; justify-content:space-between; align-items:center;
-    padding:10px 0; border-bottom:1px solid #F2ECDC;
+    padding:11px 0; border-bottom:1px solid var(--divider-soft);
   }
   .stay-row:last-child{border-bottom:none;}
-  .stay-nights{font-size:11px; color:var(--text-mute);}
-  .stay-name{font-size:13.5px; font-weight:700; color:var(--text-dark);}
+  .stay-nights{font-size:11px; color:var(--text-tertiary);}
+  .stay-name{font-size:13.5px; font-weight:600; color:var(--text);}
 
-  .pack-cat{margin-bottom:14px;}
+  .pack-cat{margin-bottom:16px;}
   .pack-cat h4{
-    font-size:12px; letter-spacing:1px; color:var(--torii); margin:0 0 6px;
-    text-transform:uppercase;
+    font-size:11.5px; letter-spacing:.5px; color:var(--accent); margin:0 0 6px;
+    text-transform:uppercase; font-weight:700;
   }
   .pack-item{
-    display:flex; align-items:center; gap:8px; padding:6px 0; font-size:13.5px;
+    display:flex; align-items:center; gap:8px; padding:7px 0; font-size:13.5px; color:var(--text);
   }
-  .pack-item input{width:16px; height:16px; accent-color:var(--torii);}
-  .pack-item.checked span{text-decoration:line-through; color:var(--text-mute);}
+  .pack-item input{width:17px; height:17px; accent-color:var(--accent);}
+  .pack-item.checked span{text-decoration:line-through; color:var(--text-tertiary);}
 
   .budget-row{
-    display:flex; justify-content:space-between; padding:9px 0;
-    border-bottom:1px solid #F2ECDC; font-size:13px;
+    display:flex; justify-content:space-between; padding:10px 0;
+    border-bottom:1px solid var(--divider-soft); font-size:13px; color:var(--text);
   }
   .budget-row:last-child{border-bottom:none;}
   .budget-total{
-    display:flex; justify-content:space-between; padding:12px 0 0; margin-top:6px;
-    font-size:15px; font-weight:700; color:var(--torii);
+    display:flex; justify-content:space-between; padding:14px 0 0; margin-top:6px;
+    font-size:16px; font-weight:700; color:var(--text);
   }
-  .bar-wrap{background:var(--paper-warm); border-radius:8px; height:8px; margin-top:5px; overflow:hidden;}
-  .bar-fill{height:100%; background:linear-gradient(90deg,var(--torii),var(--gold));}
+  .bar-wrap{background:var(--bg); border-radius:8px; height:6px; margin-top:6px; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--accent);}
 
-  /* ---------- bottom nav ---------- */
+  /* ---------- bottom nav (frosted glass) ---------- */
   nav.bottom{
     position:fixed; bottom:0; left:0; right:0; z-index:40;
-    background:#fff;
-    border-top:1px solid var(--line);
+    background:rgba(255,255,255,0.82);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    border-top:1px solid var(--divider-soft);
     display:flex;
     padding:6px 4px calc(6px + env(safe-area-inset-bottom));
-    box-shadow:0 -6px 20px rgba(27,42,74,0.10);
   }
   nav.bottom button{
     flex:1; background:none; border:none; display:flex; flex-direction:column;
-    align-items:center; gap:3px; padding:6px 2px; color:var(--text-mute);
-    font-family:inherit; font-size:10.5px; cursor:pointer;
+    align-items:center; gap:3px; padding:6px 2px; color:var(--text-tertiary);
+    font-family:inherit; font-size:10.5px; font-weight:500; cursor:pointer;
   }
-  nav.bottom button svg{width:20px; height:20px;}
-  nav.bottom button.active{color:var(--torii);}
-  nav.bottom button.active svg{stroke:var(--torii);}
+  nav.bottom button svg{width:20px; height:20px; stroke:var(--text-tertiary); transition:stroke .15s ease;}
+  nav.bottom button.active{color:var(--accent);}
+  nav.bottom button.active svg{stroke:var(--accent);}
 
-  ::selection{background:var(--gold); color:#2B2318;}
+  ::selection{background:var(--accent-soft); color:var(--accent);}
 </style>
 </head>
 <body>
@@ -238,11 +233,11 @@
 <header>
   <div class="brand">
     <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
-      <path d="M4 14 H36 M8 14 L8 10 M32 14 L32 10 M2 10 H38 M20 14 V34 M12 34 H28 M12 30 Q20 26 28 30" stroke="#E8A33D" stroke-width="2" stroke-linecap="round"/>
+      <path d="M4 14 H36 M8 14 L8 10 M32 14 L32 10 M2 10 H38 M20 14 V34 M12 34 H28 M12 30 Q20 26 28 30" stroke="#0071e3" stroke-width="2" stroke-linecap="round"/>
     </svg>
     <div class="brand-text">
       <h1>北九州十六日自駕</h1>
-      <p>2026.07.14 → 07.29　一家四口</p>
+      <p>2026.07.14 → 07.29</p>
     </div>
   </div>
   <div class="day-scroller" id="dayScroller"></div>
@@ -262,16 +257,20 @@
       <p>福岡機場國際線 → 博多車站,約15分鐘,單程 ¥260/人。</p>
     </div>
     <div class="info-card">
-      <h3>🚗 7/15 ~ 7/28　租車自駕(共14天)</h3>
-      <p>5人座房車,7/15 於福岡取車,一路自駕經下關、北九州、由布院、阿蘇、熊本、長崎、佐世保、柳川、糸島,7/28 於福岡市區還車。日本靠左行駛,山區路段(阿蘇、高千穗)建議白天行駛,國際駕照需與台灣駕照正本併同攜帶。</p>
+      <h3>🚗 7/15 ~ 7/26　租車自駕(共12天)</h3>
+      <p>5人座房車,7/15 於福岡取車,一路自駕經下關、北九州、由布院、阿蘇、熊本、長崎、佐世保、柳川、太宰府,7/26 晚間於福岡市區還車。日本靠左行駛,山區路段(阿蘇、高千穗)建議白天行駛,國際駕照需與台灣駕照正本併同攜帶。</p>
     </div>
     <div class="info-card">
       <h3>⛴️ 7/23　渡輪(含車)</h3>
       <p>熊本港 → 島原港,航程約30分鐘,含車渡輪費約 ¥5,000(4人份)。</p>
     </div>
     <div class="info-card">
-      <h3>🚇 7/28 晚 ~ 7/29　地鐵/步行</h3>
-      <p>還車後福岡市區改以地鐵、步行移動,7/29 搭地鐵前往機場,約15分鐘。</p>
+      <h3>🚗 7/27　單日加租車</h3>
+      <p>7/26 已還車,7/27 另外加租一日車(約¥5,000/日),上午取車前往糸島、LaLaport 福岡,傍晚還車,當晚起改回大眾運輸。</p>
+    </div>
+    <div class="info-card">
+      <h3>🚇🚆 7/28 ~ 7/29　大眾運輸(地鐵/JR/巴士)</h3>
+      <p>福岡市區以地鐵、步行移動,7/29 搭地鐵前往機場,約15分鐘。</p>
     </div>
     <div class="info-card">
       <h3>💳 ETC 建議</h3>
@@ -348,7 +347,7 @@ function mapBtn(q){
 }
 
 const DAYS = [
-{d:1,date:"7/14 (二)",title:"抵達福岡・博多市區",cost:15000,
+{d:1,date:"7/14 (二)",title:"抵達福岡・博多市區",cost:15000,loc:"博多",
  hotel:{name:"APA博多站前2丁目",q:"APA博多站前2丁目"},
  alert:null,
  items:[
@@ -361,7 +360,7 @@ const DAYS = [
   {time:"18:30",desc:"博多車站晚餐(一蘭、牛腸鍋等)",tags:["約¥1,200/人"]},
   {time:"19:30",desc:"入住飯店",tags:[]}
  ]},
-{d:2,date:"7/15 (三)",title:"博多祇園山笠祭・下關",cost:18000,
+{d:2,date:"7/15 (三)",title:"博多祇園山笠祭・小倉城・皿倉山夜景",cost:18000,loc:"小倉",
  hotel:{name:"東橫inn 小倉北口",q:"東横INN小倉駅新幹線口"},
  alert:"山笠祭「追い山笠」約清晨4:59在櫛田神社開始,建議凌晨3點多先到場卡位,現場非常擁擠。國中生孩子建議車上補眠。",
  items:[
@@ -369,36 +368,38 @@ const DAYS = [
   {time:"04:59",desc:"觀賞博多祇園山笠「追い山笠」",tags:["免費"]},
   {time:"07:00",desc:"早餐/回飯店稍作休息",tags:[]},
   {time:"09:00",desc:"領取租賃汽車(5人座房車)",tags:["約¥8,000~10,000/天起"]},
-  {time:"11:00",desc:"前往下關,唐戶市場午餐(海鮮)",tags:["自駕 1.5hr","約¥1,500~2,000/人"],map:"唐戶市場 下関"},
-  {time:"13:30",desc:"春帆樓參觀",tags:["自駕"],map:"春帆樓 下関"},
-  {time:"15:00",desc:"火之山環形展望台",tags:["自駕","免費"],map:"火の山公園展望台 下関"},
-  {time:"17:00",desc:"前往小倉",tags:["自駕 40分","高速約¥1,500"]},
-  {time:"18:30",desc:"入住,晚餐",tags:[]}
+  {time:"10:30",desc:"HighTide Store Fukuoka(文具選物店)",tags:["自駕/步行","自由消費"],map:"HighTide Store Fukuoka"},
+  {time:"12:00",desc:"午餐",tags:["約¥1,200/人"]},
+  {time:"13:30",desc:"前往小倉",tags:["自駕 40分","高速約¥1,500"]},
+  {time:"14:30",desc:"小倉城參觀",tags:["門票約¥350/人"],map:"小倉城"},
+  {time:"16:30",desc:"回飯店休息",tags:[]},
+  {time:"18:00",desc:"皿倉山纜車看夜景(新日本三大夜景)",tags:["自駕 20分","來回約¥1,200/人"],map:"皿倉山ケーブルカー"},
+  {time:"20:30",desc:"晚餐、回飯店",tags:[]}
  ]},
-{d:3,date:"7/16 (四)",title:"門司港・小倉城・皿倉山夜景",cost:14000,
+{d:3,date:"7/16 (四)",title:"門司港懷舊區・下關海峽",cost:14000,loc:"下關",
  hotel:{name:"東橫inn 小倉北口",q:"東横INN小倉駅新幹線口"},
  alert:null,
  items:[
   {time:"09:00",desc:"前往門司港懷舊區",tags:["自駕 20分","停車約¥500"],map:"門司港レトロ"},
   {time:"09:30",desc:"門司港漫遊、燒咖哩午餐",tags:["步行","約¥1,200/人"],map:"門司港焼きカレー"},
-  {time:"13:00",desc:"小倉城參觀",tags:["自駕 25分","門票約¥350/人"],map:"小倉城"},
-  {time:"15:30",desc:"回飯店休息",tags:[]},
-  {time:"18:00",desc:"皿倉山纜車看夜景(新日本三大夜景)",tags:["自駕 20分","來回約¥1,200/人"],map:"皿倉山ケーブルカー"},
-  {time:"20:30",desc:"晚餐、回飯店",tags:[]}
+  {time:"13:00",desc:"前往下關,唐戶市場(海鮮)",tags:["自駕","約¥1,500~2,000/人"],map:"唐戶市場 下関"},
+  {time:"14:30",desc:"春帆樓參觀",tags:["自駕"],map:"春帆樓 下関"},
+  {time:"16:00",desc:"火之山環形展望台",tags:["自駕","免費"],map:"火の山公園展望台 下関"},
+  {time:"18:00",desc:"返回小倉,晚餐、入住",tags:["自駕 40分"]}
  ]},
-{d:4,date:"7/17 (五)",title:"進擊的巨人博物館・九重夢吊橋・由布院",cost:16000,
+{d:4,date:"7/17 (五)",title:"進擊的巨人博物館・九重夢吊橋・由布院",cost:16000,loc:"由布院",
  hotel:{name:"BEPPU Hostel U&T",q:"BEPPU Hostel U&T"},
  alert:null,
  items:[
   {time:"08:30",desc:"退房出發",tags:["自駕"]},
   {time:"10:00",desc:"進擊的巨人博物館(日田市)",tags:["自駕 1.5hr","門票約¥1,000/人"],map:"進撃の巨人展 日田市"},
   {time:"12:30",desc:"大山水壩午餐、參觀(可領水壩卡)",tags:["自駕","免費"],map:"大山ダム 日田市"},
-  {time:"14:30",desc:"九重夢大吊橋",tags:["自駕 40分","門票約¥500/人"],map:"九重夢大吊橋"},
-  {time:"16:30",desc:"前往由布院",tags:["自駕 1hr"]},
-  {time:"17:30",desc:"由布院散策、甜點下午茶",tags:["步行","約¥800/人"],map:"湯布院"},
-  {time:"19:00",desc:"前往別府入住",tags:["自駕 20分"]}
+  {time:"14:00",desc:"前往由布院",tags:["自駕 1hr"]},
+  {time:"15:00",desc:"由布院散策、甜點下午茶",tags:["步行","約¥800/人"],map:"湯布院"},
+  {time:"16:30",desc:"前往別府入住",tags:["自駕 20分"]},
+  {time:"備用",desc:"九重夢大吊橋(視時間彈性安排)",tags:["自駕 40分","門票約¥500/人"],map:"九重夢大吊橋"}
  ]},
-{d:5,date:"7/18 (六)",title:"大分水族館・美術館・別府地獄溫泉",cost:18000,
+{d:5,date:"7/18 (六)",title:"大分水族館・美術館・別府地獄溫泉",cost:18000,loc:"別府",
  hotel:{name:"東橫inn 大分站前",q:"東横INN大分駅前"},
  alert:null,
  items:[
@@ -408,18 +409,19 @@ const DAYS = [
   {time:"15:30",desc:"別府地獄溫泉巡禮(海地獄等)",tags:["自駕 20分","套票約¥2,200/人"],map:"別府地獄めぐり 海地獄"},
   {time:"18:00",desc:"晚餐、入住",tags:[]}
  ]},
-{d:6,date:"7/19 (日)",title:"高千穗天空之旅",cost:17000,
+{d:6,date:"7/19 (日)",title:"高千穗天空之旅",cost:21000,loc:"高千穗",
  hotel:{name:"Guest House Iwato",q:"Guest House Iwato 高千穂"},
- alert:null,
+ alert:"高千穗峽划船已訂好2張船票(共4人),需出示預約確認信(建議列印備份)才能受理登船,若要異動時間須先線上取消再重新預約(注意退款期限)。停車場：第3大橋駐車場¥800、第4押方駐車場¥500,無船票專用停車場。",
  items:[
   {time:"08:00",desc:"出發前往高千穗",tags:["自駕 2hr"]},
   {time:"10:30",desc:"高千穗鐵道 高空列車",tags:["約¥1,800/人"],map:"高千穂あまてらす鉄道"},
   {time:"12:30",desc:"午餐(高千穗風味餐)",tags:["約¥1,200/人"]},
-  {time:"14:00",desc:"高千穗峽划船",tags:["自駕 15分","約¥3,000/艘(30分)"],map:"高千穂峡 貸しボート"},
-  {time:"16:00",desc:"高千穗神社參拜",tags:["步行","免費"],map:"高千穂神社"},
-  {time:"18:00",desc:"入住",tags:[]}
+  {time:"14:00",desc:"天安河原(仰慕神話祈福,溪谷步道)",tags:["自駕 15分","免費"],map:"天安河原"},
+  {time:"16:00",desc:"高千穗峽划船(已預約2船,共4人)",tags:["已訂:¥5,100×2船","預約編號 JFU01BNC"],map:"高千穂峡 貸しボート"},
+  {time:"17:00",desc:"高千穗神社參拜",tags:["步行","免費"],map:"高千穂神社"},
+  {time:"18:30",desc:"入住",tags:[]}
  ]},
-{d:7,date:"7/20 (一)",title:"阿蘇火山秘境",cost:15000,
+{d:7,date:"7/20 (一)",title:"阿蘇火山秘境",cost:15000,loc:"阿蘇",
  hotel:{name:"Hotel Trailer Ship Garden aso",q:"Hotel Trailer Ship Garden aso"},
  alert:null,
  items:[
@@ -432,17 +434,19 @@ const DAYS = [
   {time:"備用",desc:"大觀峰(備用景點)",tags:["自駕","免費"],map:"大観峰 阿蘇"},
   {time:"18:00",desc:"入住",tags:[]}
  ]},
-{d:8,date:"7/21 (二)",title:"熊本城・下通商店街",cost:14000,
+{d:8,date:"7/21 (二)",title:"熊本台積電・熊本城・下通商店街",cost:14000,loc:"熊本",
  hotel:{name:"東橫inn 熊本城通町筋",q:"東横INN熊本城通町筋"},
  alert:null,
  items:[
-  {time:"09:30",desc:"前往熊本",tags:["自駕 1.5hr"]},
-  {time:"11:00",desc:"熊本城(武者返石牆)",tags:["門票約¥800/人"],map:"熊本城"},
-  {time:"13:00",desc:"午餐",tags:["約¥1,200/人"]},
+  {time:"09:30",desc:"前往熊本(途經菊陽町)",tags:["自駕 1hr"]},
+  {time:"10:30",desc:"台積電熊本廠(JASM)外觀拍照",tags:["自駕","僅外觀,不開放進入"],map:"Haramizu, Kikuyo, Kikuchi District, Kumamoto 869-1102"},
+  {time:"11:15",desc:"前往熊本市區",tags:["自駕 30分"]},
+  {time:"12:00",desc:"熊本城(武者返石牆)",tags:["門票約¥800/人"],map:"熊本城"},
+  {time:"13:30",desc:"午餐",tags:["約¥1,200/人"]},
   {time:"14:30",desc:"下通商店街逛街",tags:["步行"],map:"下通商店街 熊本"},
   {time:"18:00",desc:"晚餐、入住",tags:[]}
  ]},
-{d:9,date:"7/22 (三)",title:"八代熊本熊港・長部田海床路",cost:13000,
+{d:9,date:"7/22 (三)",title:"八代熊本熊港・長部田海床路",cost:13000,loc:"熊本",
  hotel:{name:"東橫inn 熊本城通町筋",q:"東横INN熊本城通町筋"},
  alert:"長部田海床路需配合潮汐時間,建議出發前查詢當日潮汐表調整時段。",
  items:[
@@ -452,7 +456,7 @@ const DAYS = [
   {time:"17:00",desc:"返回熊本市區",tags:["自駕"]},
   {time:"18:30",desc:"晚餐、入住",tags:[]}
  ]},
-{d:10,date:"7/23 (四)",title:"島原・渡輪・長崎出島・稻佐山夜景",cost:22000,
+{d:10,date:"7/23 (四)",title:"島原・渡輪・長崎出島・稻佐山夜景",cost:22000,loc:"長崎",
  hotel:{name:"LUKE廣場飯店",q:"LUKEプラザホテル 長崎"},
  alert:null,
  items:[
@@ -464,16 +468,17 @@ const DAYS = [
   {time:"18:00",desc:"晚餐(長崎強棒麵)",tags:["約¥1,200/人"]},
   {time:"19:30",desc:"稻佐山展望台(世界新三大夜景)",tags:["纜車來回約¥1,250/人"],map:"稲佐山展望台"}
  ]},
-{d:11,date:"7/24 (五)",title:"原爆和平公園・軍艦島",cost:26000,
+{d:11,date:"7/24 (五)",title:"原爆和平公園・軍艦島",cost:26000,loc:"長崎",
  hotel:{name:"東橫inn 長崎站前",q:"東横INN長崎駅前"},
  alert:"軍艦島登島船票需提前上網預約,天候不佳可能取消登島(僅繞島),建議預留備案。",
  items:[
-  {time:"09:00",desc:"長崎原爆資料館・和平公園",tags:["自駕","門票約¥200/人"],map:"長崎原爆落下中心地"},
-  {time:"12:00",desc:"午餐",tags:["約¥1,200/人"]},
-  {time:"13:30",desc:"軍艦島乘船碼頭(需預約船票)",tags:["自駕","約¥4,000~5,000/人"],map:"軍艦島上陸クルーズ乗り場"},
+  {time:"08:30",desc:"軍艦島乘船碼頭集合(需預約上午船班)",tags:["自駕","約¥4,000~5,000/人"],map:"軍艦島上陸クルーズ乗り場"},
+  {time:"09:00",desc:"軍艦島登島行程(來回船程+島上導覽,約3小時)",tags:["天候不佳可能僅繞島"]},
+  {time:"12:30",desc:"午餐",tags:["約¥1,200/人"]},
+  {time:"14:00",desc:"長崎原爆資料館・和平公園",tags:["自駕","門票約¥200/人"],map:"長崎原爆落下中心地"},
   {time:"17:00",desc:"返回,晚餐、入住",tags:[]}
  ]},
-{d:12,date:"7/25 (六)",title:"九十九島・日本最西端",cost:15000,
+{d:12,date:"7/25 (六)",title:"九十九島・日本最西端",cost:15000,loc:"佐世保",
  hotel:{name:"東橫inn 佐世保站前",q:"東横INN佐世保駅前"},
  alert:null,
  items:[
@@ -484,40 +489,44 @@ const DAYS = [
   {time:"16:30",desc:"觀光情報中心領取極西點證明",tags:["自駕","免費"],map:"させぼ四ヶ町商店街観光案内所"},
   {time:"18:00",desc:"晚餐、入住",tags:[]}
  ]},
-{d:13,date:"7/26 (日)",title:"柳川遊船・太宰府天滿宮",cost:16000,
+{d:13,date:"7/26 (日)",title:"柳川遊船・太宰府天滿宮・還車",cost:16000,loc:"太宰府",
  hotel:{name:"Best Western Plus 福岡天神",q:"Best Western Plus 福岡天神"},
- alert:null,
+ alert:"這是租車最後一天,還車建議抓在18:00前完成,記得檢查是否有刮傷、確認油量加滿,避免額外收費。梅枝餅、一蘭五角碗紀念可視現場時間彈性安排,不特別排入時間軸。",
  items:[
   {time:"08:30",desc:"前往柳川",tags:["自駕 1.5hr"]},
   {time:"10:00",desc:"柳川遊船",tags:["約¥1,800/人"],map:"柳川川下り"},
   {time:"12:00",desc:"午餐(鰻魚飯)",tags:["約¥2,500/人"],map:"柳川うなぎ"},
   {time:"14:00",desc:"前往太宰府",tags:["自駕 40分"]},
   {time:"14:30",desc:"太宰府天滿宮參拜",tags:["步行","免費"],map:"太宰府天満宮"},
-  {time:"16:00",desc:"品嚐梅枝餅、一蘭五角碗紀念",tags:["約¥600/人"]},
-  {time:"18:00",desc:"前往福岡入住",tags:["自駕 30分"]}
+  {time:"16:00",desc:"駿河屋 GIGA福岡春日店(二手遊戲/動漫周邊)",tags:["自駕 15分","自由消費"],map:"8 Chome-1-3 Noborimachi, Kasuga, Fukuoka 816-0851"},
+  {time:"17:15",desc:"前往福岡市區",tags:["自駕 20分"]},
+  {time:"17:45",desc:"福岡市區還車(租車行程結束)",tags:["自駕"]},
+  {time:"18:15",desc:"晚餐、回飯店",tags:["步行/地鐵"]}
  ]},
-{d:14,date:"7/27 (一)",title:"糸島海景・LaLaport福岡鋼彈基地",cost:15000,
+{d:14,date:"7/27 (一)",title:"糸島海景・LaLaport福岡鋼彈基地",cost:15000,loc:"糸島",
+ hotel:{name:"Best Western Plus 福岡天神",q:"Best Western Plus 福岡天神"},
+ alert:"7/26已還車,今天另外加租一日車(約¥5,000/日),上午取車、傍晚還車。",
+ items:[
+  {time:"09:00",desc:"取車(當日租車)",tags:["約¥5,000/日"]},
+  {time:"09:30",desc:"前往糸島",tags:["自駕 50分"]},
+  {time:"10:30",desc:"櫻井二見浦(白色鳥居/夫婦岩)",tags:["自駕","免費"],map:"櫻井二見ヶ浦"},
+  {time:"12:00",desc:"糸島海景咖啡廳午餐",tags:["約¥1,500/人"]},
+  {time:"14:30",desc:"前往 LaLaport 福岡",tags:["自駕 1hr"],map:"ららぽーと福岡"},
+  {time:"15:00",desc:"THE GUNDAM BASE FUKUOKA(1:1鋼彈立像)參觀購物",tags:["步行"],map:"THE GUNDAM BASE FUKUOKA"},
+  {time:"18:00",desc:"還車",tags:["自駕"]},
+  {time:"18:30",desc:"晚餐、回飯店",tags:["步行/地鐵"]}
+ ]},
+{d:15,date:"7/28 (二)",title:"大濠公園・天神商圈・大名潮流街",cost:12000,loc:"天神",
  hotel:{name:"Best Western Plus 福岡天神",q:"Best Western Plus 福岡天神"},
  alert:null,
  items:[
-  {time:"09:00",desc:"前往糸島",tags:["自駕 50分"]},
-  {time:"10:00",desc:"櫻井二見浦(白色鳥居/夫婦岩)",tags:["自駕","免費"],map:"櫻井二見ヶ浦"},
-  {time:"11:30",desc:"糸島海景咖啡廳午餐",tags:["約¥1,500/人"]},
-  {time:"14:00",desc:"前往 LaLaport 福岡",tags:["自駕 1hr"],map:"ららぽーと福岡"},
-  {time:"14:30",desc:"THE GUNDAM BASE FUKUOKA(1:1鋼彈立像)參觀購物",tags:["步行"],map:"THE GUNDAM BASE FUKUOKA"},
-  {time:"18:00",desc:"晚餐、回飯店",tags:["自駕 20分"]}
- ]},
-{d:15,date:"7/28 (二)",title:"大濠公園・天神商圈・還車",cost:14000,
- hotel:{name:"Best Western Plus 福岡天神",q:"Best Western Plus 福岡天神"},
- alert:"還車前記得檢查是否有刮傷、確認油量加滿,避免額外收費。",
- items:[
   {time:"09:00",desc:"大濠公園散步",tags:["步行","免費"],map:"大濠公園 福岡"},
   {time:"11:00",desc:"午餐",tags:["約¥1,200/人"]},
-  {time:"13:00",desc:"福岡市區還車",tags:["自駕"]},
   {time:"14:00",desc:"天神百貨商圈逛街購物",tags:["步行/地鐵"],map:"天神 福岡 商店街"},
+  {time:"16:00",desc:"K-SKIT スニーカーショップ SKIT 福岡・大名店",tags:["步行(天神旁)","自由消費"],map:"1 Chome-10-16 Daimyo, Chuo Ward, Fukuoka, 810-0041"},
   {time:"18:00",desc:"屋台晚餐體驗",tags:["約¥2,000/人"],map:"天神屋台 福岡"}
  ]},
-{d:16,date:"7/29 (三)",title:"返程",cost:0,
+{d:16,date:"7/29 (三)",title:"返程",cost:0,loc:"返程",
  hotel:null,
  alert:null,
  items:[
@@ -529,16 +538,17 @@ const DAYS = [
 
 const BUDGET = [
  {label:"住宿(15晚,經濟型)",amt:"¥300,000 ~ 360,000",pct:36},
- {label:"租車(14天,含保險)",amt:"¥130,000 ~ 150,000",pct:15},
- {label:"油費",amt:"¥40,000 ~ 50,000",pct:5},
- {label:"高速公路過路費",amt:"¥25,000 ~ 30,000",pct:3},
+ {label:"租車(7/15~7/26,12天,含保險)",amt:"¥115,000 ~ 135,000",pct:14},
+ {label:"7/27 單日加租車",amt:"¥5,000",pct:1},
+ {label:"油費",amt:"¥35,000 ~ 45,000",pct:5},
+ {label:"高速公路過路費",amt:"¥20,000 ~ 25,000",pct:3},
  {label:"餐飲(4人×16天)",amt:"¥250,000 ~ 300,000",pct:30},
  {label:"景點門票/體驗",amt:"¥60,000 ~ 80,000",pct:8},
- {label:"市區交通(地鐵等)",amt:"¥10,000",pct:1},
+ {label:"市區交通(地鐵/JR/巴士)",amt:"¥10,000",pct:1},
 ];
 
 const PACK = [
- {cat:"證件類",items:["護照(效期6個月以上)","機票、飯店訂單、租車確認單","國際駕照+台灣駕照正本","海外旅遊保險保單","信用卡(建議2張以上)"]},
+ {cat:"證件類",items:["護照(效期6個月以上)","機票、飯店訂單、租車確認單","高千穗峽划船預約確認信(2張,建議列印)","國際駕照+台灣駕照正本","海外旅遊保險保單","信用卡(建議2張以上)"]},
  {cat:"3C與通訊",items:["日本上網SIM卡/WiFi機(吃到飽)","行動電源、萬國轉接頭、充電線","車用手機架"]},
  {cat:"衣物",items:["輕便透氣快乾衣物","一件薄外套(室內冷氣強)","雨具(7月午後雷陣雨)","泳裝(如有水上活動)","好走的鞋"]},
  {cat:"其他",items:["常備藥品(暈車藥、腸胃藥、防蚊液)","防曬用品","小孩零食/娛樂用品","環保購物袋"]}
@@ -549,12 +559,15 @@ const scroller = document.getElementById('dayScroller');
 DAYS.forEach(day=>{
   const chip = document.createElement('div');
   chip.className = 'day-chip' + (day.d===1?' active':'');
-  chip.innerHTML = `<b>${day.d}</b>${day.date.split(' ')[0]}`;
+  chip.innerHTML = `<b>${day.d}</b>${day.date.split(' ')[0]}<span class="loc">${day.loc||''}</span>`;
   chip.onclick = ()=>{
+    switchView('view-days');
     document.querySelectorAll('.day-chip').forEach(c=>c.classList.remove('active'));
     chip.classList.add('active');
+    suppressObserver = true;
     document.getElementById('card-day-'+day.d).scrollIntoView({behavior:'smooth', block:'start'});
-    switchView('view-days');
+    clearTimeout(window.__suppressTimer);
+    window.__suppressTimer = setTimeout(()=>{ suppressObserver = false; }, 900);
   };
   chip.id = 'chip-'+day.d;
   scroller.appendChild(chip);
@@ -601,7 +614,9 @@ DAYS.forEach(day=>{
 });
 
 // ---------- highlight active day chip on scroll ----------
+let suppressObserver = false;
 const observer = new IntersectionObserver((entries)=>{
+  if(suppressObserver) return;
   entries.forEach(e=>{
     if(e.isIntersecting){
       const id = e.target.id.replace('card-day-','');
@@ -665,7 +680,7 @@ BUDGET.forEach(b=>{
     <div class="budget-row"><span>${b.label}</span><span>${b.amt}</span></div>
     <div class="bar-wrap"><div class="bar-fill" style="width:${b.pct*2.5}%"></div></div>`;
 });
-budgetHtml += `<div class="budget-total"><span>合計預估</span><span>¥815,000 ~ 980,000</span></div>`;
+budgetHtml += `<div class="budget-total"><span>合計預估</span><span>¥795,000 ~ 960,000</span></div>`;
 budgetContainer.innerHTML = budgetHtml;
 
 const dailyList = document.getElementById('dailyBudgetList');
