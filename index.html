@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>北九州十六日自駕行程</title>
+<style>
+  :root{
+    --bg:#f5f5f7;
+    --surface:#ffffff;
+    --text:#1d1d1f;
+    --text-secondary:#6e6e73;
+    --text-tertiary:#86868b;
+    --accent:#0071e3;
+    --accent-soft:#e8f2fd;
+    --accent-dark:#1d1d1f;
+    --divider:rgba(0,0,0,0.08);
+    --divider-soft:rgba(0,0,0,0.05);
+    --shadow:0 2px 24px rgba(0,0,0,0.06);
+    --amber:#c77c02;
+    --amber-bg:#fdf6e8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang TC","Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+  }
+  h1,h2,h3,.serif{font-family:inherit;}
+
+  /* ---------- header (frosted glass) ---------- */
+  header{
+    position:sticky; top:0; z-index:30;
+    background:rgba(255,255,255,0.78);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    color:var(--text);
+    padding:16px 18px 14px;
+    border-bottom:1px solid var(--divider-soft);
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand svg{flex:0 0 auto;}
+  .brand-text h1{
+    margin:0; font-size:17px; font-weight:700; letter-spacing:-0.02em; color:var(--text);
+  }
+  .brand-text p{
+    margin:2px 0 0; font-size:12px; color:var(--text-tertiary); letter-spacing:0;
+  }
+  .day-scroller{
+    display:flex; gap:8px; overflow-x:auto; margin-top:14px; padding-bottom:2px;
+    scrollbar-width:none;
+  }
+  .day-scroller::-webkit-scrollbar{display:none;}
+  .day-chip{
+    flex:0 0 auto;
+    min-width:52px;
+    border-radius:14px;
+    background:var(--bg);
+    border:1px solid var(--divider);
+    color:var(--text-secondary);
+    text-align:center;
+    padding:7px 9px;
+    font-size:11px;
+    cursor:pointer;
+    transition:all .2s cubic-bezier(.2,.8,.2,1);
+  }
+  .day-chip b{display:block; font-size:14px; font-weight:700; color:var(--text);}
+  .day-chip .loc{display:block; font-size:9.5px; color:var(--text-tertiary); margin-top:1px; letter-spacing:.2px;}
+  .day-chip.active .loc{color:rgba(255,255,255,0.75);}
+  .day-chip.active{
+    background:var(--accent-dark);
+    border-color:var(--accent-dark);
+  }
+  .day-chip.active b{color:#fff;}
+
+  /* ---------- main content ---------- */
+  main{
+    padding:20px 16px 100px;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .view{display:none; animation:fadeIn .3s cubic-bezier(.2,.8,.2,1);}
+  .view.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .section-title{
+    display:flex; align-items:baseline; gap:8px;
+    margin:4px 0 16px;
+  }
+  .section-title .eyebrow{
+    font-size:11px; color:var(--accent); letter-spacing:1.5px; font-weight:700; text-transform:uppercase;
+  }
+  .section-title h2{
+    margin:0; font-size:22px; font-weight:700; color:var(--text); letter-spacing:-0.02em;
+  }
+
+  .day-card{
+    background:var(--surface);
+    border-radius:20px;
+    padding:18px 18px 16px;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--divider-soft);
+  }
+  .day-card-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    margin-bottom:12px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--divider);
+  }
+  .day-card-head .d-num{
+    font-size:26px; color:var(--text); font-weight:700; line-height:1; letter-spacing:-0.02em;
+  }
+  .day-card-head .d-date{font-size:11px; color:var(--text-tertiary); margin-top:3px;}
+  .day-card-head .d-title{
+    text-align:right; font-size:14px; font-weight:600; color:var(--text-secondary);
+    max-width:62%;
+  }
+  .alert-box{
+    background:var(--amber-bg); border-left:3px solid var(--amber);
+    padding:9px 11px; border-radius:10px; font-size:12.5px; margin-bottom:11px;
+    color:#7a5200;
+  }
+  .timeline-item{
+    display:flex; gap:10px; padding:10px 0;
+    border-bottom:1px solid var(--divider-soft);
+  }
+  .timeline-item:last-child{border-bottom:none;}
+  .t-time{
+    flex:0 0 48px; font-size:12.5px; font-weight:700; color:var(--text);
+  }
+  .t-body{flex:1;}
+  .t-desc{font-size:13.5px; line-height:1.5; color:var(--text); font-weight:500;}
+  .t-meta{
+    display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;
+  }
+  .tag{
+    font-size:10.5px; padding:3px 9px; border-radius:20px;
+    background:var(--bg); color:var(--text-secondary); font-weight:500;
+  }
+  .map-btn{
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:11px; padding:4px 11px; border-radius:20px;
+    background:var(--accent); color:#fff; text-decoration:none;
+    font-weight:600; transition:opacity .15s ease;
+  }
+  .map-btn:active{opacity:.7;}
+  .map-btn svg{width:11px; height:11px;}
+
+  .day-footer{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:12px; padding-top:12px; border-top:1px solid var(--divider);
+    font-size:12.5px;
+  }
+  .day-footer .cost{color:var(--text); font-weight:700;}
+  .hotel-link{
+    color:var(--accent); text-decoration:none; font-weight:600;
+  }
+
+  /* ---------- generic list cards (交通/住宿/行李/預算) ---------- */
+  .info-card{
+    background:var(--surface); border-radius:18px; padding:16px 18px;
+    margin-bottom:12px; box-shadow:var(--shadow); border:1px solid var(--divider-soft);
+  }
+  .info-card h3{margin:0 0 8px; font-size:14.5px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:8px;}
+  .info-card p{margin:0; font-size:13px; line-height:1.65; color:var(--text-secondary);}
+  .badge-num{
+    width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff;
+    font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center;
+    flex:0 0 auto;
+  }
+
+  .stay-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:11px 0; border-bottom:1px solid var(--divider-soft);
+  }
+  .stay-row:last-child{border-bottom:none;}
+  .stay-nights{font-size:11px; color:var(--text-tertiary);}
+  .stay-name{font-size:13.5px; font-weight:600; color:var(--text);}
+
+  .pack-cat{margin-bottom:16px;}
+  .pack-cat h4{
+    font-size:11.5px; letter-spacing:.5px; color:var(--accent); margin:0 0 6px;
+    text-transform:uppercase; font-weight:700;
+  }
+  .pack-item{
+    display:flex; align-items:center; gap:8px; padding:7px 0; font-size:13.5px; color:var(--text);
+  }
+  .pack-item input{width:17px; height:17px; accent-color:var(--accent);}
+  .pack-item.checked span{text-decoration:line-through; color:var(--text-tertiary);}
+
+  .budget-row{
+    display:flex; justify-content:space-between; padding:10px 0;
+    border-bottom:1px solid var(--divider-soft); font-size:13px; color:var(--text);
+  }
+  .budget-row:last-child{border-bottom:none;}
+  .budget-total{
+    display:flex; justify-content:space-between; padding:14px 0 0; margin-top:6px;
+    font-size:16px; font-weight:700; color:var(--text);
+  }
+  .bar-wrap{background:var(--bg); border-radius:8px; height:6px; margin-top:6px; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--accent);}
+
+  /* ---------- bottom nav (frosted glass) ---------- */
+  nav.bottom{
+    position:fixed; bottom:0; left:0; right:0; z-index:40;
+    background:rgba(255,255,255,0.82);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    border-top:1px solid var(--divider-soft);
+    display:flex;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  nav.bottom button{
+    flex:1; background:none; border:none; display:flex; flex-direction:column;
+    align-items:center; gap:3px; padding:6px 2px; color:var(--text-tertiary);
+    font-family:inherit; font-size:10.5px; font-weight:500; cursor:pointer;
+  }
+  nav.bottom button svg{width:20px; height:20px; stroke:var(--text-tertiary); transition:stroke .15s ease;}
+  nav.bottom button.active{color:var(--accent);}
+  nav.bottom button.active svg{stroke:var(--accent);}
+
+  ::selection{background:var(--accent-soft); color:var(--accent);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+      <path d="M4 14 H36 M8 14 L8 10 M32 14 L32 10 M2 10 H38 M20 14 V34 M12 34 H28 M12 30 Q20 26 28 30" stroke="#0071e3" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="brand-text">
+      <h1>北九州十六日自駕</h1>
+      <p>2026.07.14 → 07.29</p>
+    </div>
+  </div>
+  <div class="day-scroller" id="dayScroller"></div>
+</header>
+
+<main>
+
+  <section class="view active" id="view-days">
+    <div class="section-title"><span class="eyebrow">DAY BY DAY</span><h2>每日行程</h2></div>
+    <div id="daysContainer"></div>
+  </section>
+
+  <section class="view" id="view-transport">
+    <div class="section-title"><span class="eyebrow">GETTING AROUND</span><h2>交通總覽</h2></div>
+    <div class="info-card">
+      <h3>🚇 7/14　地鐵</h3>
+      <p>福岡機場國際線 → 博多車站,約15分鐘,單程 ¥260/人。</p>
+    </div>
+    <div class="info-card">
+      <h3>🚗 7/15 ~ 7/26　租車自駕(共12天)</h3>
+      <p>Budget租車,セダン房車、AT、禁煙車,已含車用導航、ETC車載器、免責補償。7/15 09:00於博多駅前店(福岡市博多区博多駅前1丁目22-1,092-418-1107)取車,一路自駕經下關、北九州、由布院、阿蘇、熊本、長崎、佐世保、柳川、太宰府,7/26 18:00於同店還車。日本靠左行駛,山區路段(阿蘇、高千穗)建議白天行駛,國際駕照需與台灣駕照正本併同攜帶。</p>
+    </div>
+    <div class="info-card">
+      <h3>⛴️ 7/23　渡輪(含車)</h3>
+      <p>熊本港 → 島原港,航程約30分鐘,含車渡輪費估算約 ¥9,000(5m以下普通車含駕駛1人¥4,500+其餘3位大人各¥1,500,單程,依熊本フェリー官網公告運費)。</p>
+    </div>
+    <div class="info-card">
+      <h3>🚗 7/27　單日加租車</h3>
+      <p>7/26 已還車,7/27 另外加租一日車(約¥5,000/日),上午取車前往糸島、LaLaport 福岡,傍晚還車,當晚起改回大眾運輸。</p>
+    </div>
+    <div class="info-card">
+      <h3>🚇🚆 7/28 ~ 7/29　大眾運輸(地鐵/JR/巴士)</h3>
+      <p>福岡市區以地鐵、步行移動,7/29 搭地鐵前往機場,約15分鐘。</p>
+    </div>
+    <div class="info-card">
+      <h3>💳 ETC 建議</h3>
+      <p>九州多段高速公路,建議向租車公司加租 ETC 卡,行經下關、小倉、大分、熊本、長崎沿線較為方便省事。</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-stay">
+    <div class="section-title"><span class="eyebrow">WHERE WE SLEEP</span><h2>住宿資訊</h2></div>
+    <div class="info-card" id="stayContainer"></div>
+  </section>
+
+  <section class="view" id="view-pack">
+    <div class="section-title"><span class="eyebrow">BEFORE YOU GO</span><h2>行李與準備</h2></div>
+    <div class="info-card" id="packContainer"></div>
+    <div class="info-card">
+      <h3>ℹ️ 實用資訊</h3>
+      <p><b>網路：</b>建議租吃到飽SIM卡/WiFi機,九州山區(高千穗、阿蘇)訊號較弱,先下載離線地圖。<br><br>
+      <b>換匯：</b>台灣先換部分現金,鄉間商家/停車場多不收卡,其餘可用超商ATM或機場換匯所。<br><br>
+      <b>保險：</b>建議投保海外旅平險+突發疾病險,並確認租車保險的免責額。<br><br>
+      <b>天氣：</b>7月九州濕熱,山區午後易有雷陣雨,請關注每日天氣調整行程時段。</p>
+    </div>
+    <div class="info-card">
+      <h3>⚠️ 待補資訊提醒</h3>
+      <p>1. 軍艦島船票(需提前預約,天候不佳可能取消登島)<br>
+      2. 出發前再次核對各飯店、租車確認單是否與現場一致<br>
+      3. 長部田海床路(7/22)出發前查詢當日潮汐表</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-budget">
+    <div class="section-title"><span class="eyebrow">MONEY MATTERS</span><h2>預算總覽</h2></div>
+    <div class="info-card" id="budgetContainer"></div>
+    <div class="info-card">
+      <h3>📅 每日花費估算</h3>
+      <div id="dailyBudgetList"></div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom" id="bottomNav">
+  <button data-view="view-days" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#6B6355" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+    每日行程
+  </button>
+  <button data-view="view-transport">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#6B6355" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 104 0M15 17a2 2 0 104 0M5 17V9a2 2 0 012-2h10a2 2 0 012 2v8M5 12h14"/></svg>
+    交通
+  </button>
+  <button data-view="view-stay">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#6B6355" stroke-width="2"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>
+    住宿
+  </button>
+  <button data-view="view-pack">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#6B6355" stroke-width="2"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V5a3 3 0 016 0v2"/></svg>
+    行李
+  </button>
+  <button data-view="view-budget">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#6B6355" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5-1.3 2-3 2-3 .6-3 2 1.3 2.5 3 2.5 3-1.1 3-2.5"/></svg>
+    預算
+  </button>
+</nav>
+
+<script>
+function mapUrl(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+function mapBtn(q){
+  return `<a class="map-btn" href="${mapUrl(q)}" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 21s-7-6.5-7-11a7 7 0 1114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    地圖
+  </a>`;
+}
+
+const DAYS = [
+{d:1,date:"7/14 (二)",title:"抵達福岡・博多市區",cost:15000,loc:"博多",
+ hotel:{name:"APA博多站前2丁目",q:"APA博多站前2丁目"},
+ alert:"機票訂位代號:EOV5TG(星宇航空 JX840/JX841)",
+ items:[
+  {time:"09:35",desc:"桃園機場起飛(星宇航空 JX840,桃園機場第1航廈)",tags:["✈️ 飛機","飛行2小時30分"]},
+  {time:"13:05",desc:"抵達福岡機場(國際航廈)",tags:[]},
+  {time:"13:30",desc:"福岡機場國際線 → 博多車站",tags:["🚇 地鐵","約¥1,040/4人"]},
+  {time:"14:30",desc:"櫛田神社參拜(博多總鎮守)",tags:["步行","免費"],map:"櫛田神社 福岡"},
+  {time:"15:30",desc:"博多運河城 Canal City 逛街",tags:["步行"],map:"博多運河城"},
+  {time:"17:00",desc:"住吉神社參拜",tags:["步行/地鐵"],map:"住吉神社 福岡"},
+  {time:"18:30",desc:"博多車站晚餐(一蘭等)",tags:["約¥1,200/人"]},
+  {time:"19:30",desc:"入住飯店",tags:[]},
+  {time:"備用",desc:"Nintendo FUKUOKA(AMU PLAZA博多8樓)— 九州首間任天堂常設門市,PIKMIN主題,賣場面積四店最大",tags:["視時間彈性安排"],map:"AMU PLAZA博多"}
+ ],
+ food:[
+  {name:"黑毛和牛 博多和牛まぶし 武藏(博多本店)",note:"瘋狂詹姆士大推・三種價位和牛蓋飯",link:"https://www.youtube.com/watch?v=9OR-R1VNUIg&t=2021s",map:"福岡市博多区博多駅東1-12-1"}
+ ]},
+{d:2,date:"7/15 (三)",title:"博多祇園山笠祭・小倉城・皿倉山夜景",cost:18000,loc:"小倉",
+ hotel:{name:"東橫inn 小倉北口",q:"東横INN小倉駅新幹線口"},
+ alert:"山笠祭「追い山笠」約清晨4:59在櫛田神社出發,建議在「東長寺~吳服町交差點」之間路段找位置,不用擠到起點。國中生孩子建議提早睡、當天視情況補眠。",
+ items:[
+  {time:"04:30",desc:"起床準備",tags:[]},
+  {time:"05:00",desc:"抵達「東長寺~吳服町交差點」路段卡位,觀賞追い山笠隊伍經過",tags:["步行約8分","免費","隊伍陸續通過至約07:00"],map:"東長寺 福岡"},
+  {time:"07:00",desc:"順路至 Dacomecca(だこめっか)買麵包當點心",tags:["話題人氣麵包店","7:00開店"],map:"Dacomecca 博多"},
+  {time:"07:30",desc:"早餐/回飯店稍作休息",tags:[]},
+  {time:"09:00",desc:"領取租賃汽車(5人座房車)",tags:["約¥8,000~10,000/天起"]},
+  {time:"10:30",desc:"前往小倉",tags:["自駕 40分","高速約¥1,500"]},
+  {time:"11:30",desc:"午餐(小倉城周邊)",tags:["約¥1,200/人"]},
+  {time:"13:00",desc:"小倉城參觀",tags:["門票約¥350/人"],map:"小倉城"},
+  {time:"15:00",desc:"回飯店休息",tags:[]},
+  {time:"18:00",desc:"皿倉山纜車看夜景(新日本三大夜景)",tags:["自駕 20分","來回約¥1,200/人"],map:"皿倉山ケーブルカー"},
+  {time:"20:30",desc:"晚餐、回飯店",tags:[]}
+ ],
+ food:[
+  {name:"Crown 京町店",note:"Joman 影片推薦",map:"Crown 京町 小倉"},
+  {name:"MIGNON 京町店",note:"Joman 影片推薦",map:"MIGNON 京町 小倉"}
+ ],
+ souvenir:[
+  {name:"茶平金幣 — 小倉城款",note:"天守閣1樓賣店・小倉城天守+祇園太鼓款",map:"小倉城"},
+  {name:"小倉城 御城印",note:"¥500・觀光案內所「しろテラス」購入",map:"しろテラス 小倉城"}
+ ]},
+{d:3,date:"7/16 (四)",title:"門司港懷舊區・下關海峽",cost:14000,loc:"下關",
+ hotel:{name:"東橫inn 小倉北口",q:"東横INN小倉駅新幹線口"},
+ alert:null,
+ items:[
+  {time:"09:00",desc:"前往門司港懷舊區",tags:["自駕 20分","停車約¥500"],map:"門司港レトロ"},
+  {time:"09:30",desc:"門司港漫遊、燒咖哩午餐",tags:["步行","約¥1,200/人"],map:"門司港焼きカレー"},
+  {time:"13:00",desc:"前往下關,唐戶市場(海鮮)",tags:["自駕","約¥1,500~2,000/人"],map:"唐戶市場 下関"},
+  {time:"14:30",desc:"春帆樓參觀",tags:["自駕"],map:"春帆樓 下関"},
+  {time:"16:00",desc:"火之山環形展望台",tags:["自駕","免費"],map:"火の山公園展望台 下関"},
+  {time:"18:00",desc:"返回小倉,晚餐、入住",tags:["自駕 40分"]}
+ ],
+ food:[
+  {name:"Princess Phi Phi(プリンセスピピ門司港)",note:"世界唯一燒咖哩專賣店・Joman影片推薦",map:"プリンセスピピ門司港"}
+ ],
+ souvenir:[
+  {name:"門司港(關門汽船) 御船印",note:"¥500・渡輪售票窗口購入",map:"関門汽船 門司港"}
+ ]},
+{d:4,date:"7/17 (五)",title:"進擊的巨人博物館・九重夢吊橋・由布院",cost:16000,loc:"由布院",
+ hotel:{name:"BEPPU Hostel U&T",q:"BEPPU Hostel U&T"},
+ alert:null,
+ items:[
+  {time:"08:30",desc:"退房出發",tags:["自駕"]},
+  {time:"10:00",desc:"進擊的巨人博物館(日田市)",tags:["自駕 1.5hr","門票約¥1,000/人"],map:"進撃の巨人展 日田市"},
+  {time:"12:00",desc:"午餐、豆田町商店街散策(江戶老街)",tags:["自駕","約¥1,200/人"],map:"豆田町商店街 日田市"},
+  {time:"13:30",desc:"大山水壩參觀(可領水壩卡)",tags:["自駕","免費"],map:"大山ダム 日田市"},
+  {time:"14:30",desc:"前往由布院",tags:["自駕 1hr"]},
+  {time:"15:30",desc:"由布院散策、甜點下午茶",tags:["步行","約¥800/人"],map:"湯布院"},
+  {time:"17:00",desc:"前往別府",tags:["自駕 20分"]},
+  {time:"17:30",desc:"入住",tags:[]},
+  {time:"備用",desc:"九重夢大吊橋(視時間彈性安排)",tags:["自駕 40分","門票約¥500/人"],map:"九重夢大吊橋"}
+ ]},
+{d:5,date:"7/18 (六)",title:"大分水族館・美術館・別府地獄溫泉",cost:18000,loc:"別府",
+ hotel:{name:"東橫inn 大分站前",q:"東横INN大分駅前"},
+ alert:null,
+ items:[
+  {time:"09:00",desc:"大分海洋宮殿水族館 うみたまご",tags:["自駕 30分","門票約¥2,200/人"],map:"うみたまご 大分マリーンパレス水族館"},
+  {time:"12:00",desc:"午餐(大分在地料理)",tags:["約¥1,200/人"]},
+  {time:"13:30",desc:"大分縣立美術館(坂茂設計)",tags:["自駕 20分"],map:"大分県立美術館"},
+  {time:"15:30",desc:"別府地獄溫泉巡禮(海地獄等)",tags:["自駕 20分","套票約¥2,200/人"],map:"別府地獄めぐり 海地獄"},
+  {time:"18:00",desc:"晚餐、入住",tags:[]}
+ ]},
+{d:6,date:"7/19 (日)",title:"高千穗天空之旅",cost:21000,loc:"高千穗",
+ hotel:{name:"Guest House Iwato",q:"Guest House Iwato 高千穂"},
+ alert:"高千穗峽划船已訂好2張船票(共4人),需出示預約確認信(建議列印備份)才能受理登船,若要異動時間須先線上取消再重新預約(注意退款期限)。停車場：第3大橋駐車場¥800、第4押方駐車場¥500,無船票專用停車場。",
+ items:[
+  {time:"08:00",desc:"出發前往高千穗",tags:["自駕 2hr"]},
+  {time:"10:30",desc:"高千穗鐵道 高空列車",tags:["約¥1,800/人"],map:"高千穂あまてらす鉄道"},
+  {time:"12:30",desc:"午餐(高千穗風味餐)",tags:["約¥1,200/人"]},
+  {time:"14:00",desc:"天安河原(仰慕神話祈福,溪谷步道)",tags:["自駕 15分","免費"],map:"天安河原"},
+  {time:"16:00",desc:"高千穗峽划船(已預約2船,共4人)",tags:["已訂:¥5,100×2船","預約編號 JFU01BNC"],map:"高千穂峡 貸しボート"},
+  {time:"17:00",desc:"高千穗神社參拜",tags:["步行","免費"],map:"高千穂神社"},
+  {time:"18:30",desc:"入住",tags:[]}
+ ]},
+{d:7,date:"7/20 (一)",title:"阿蘇火山秘境",cost:15000,loc:"阿蘇",
+ hotel:{name:"Hotel Trailer Ship Garden aso",q:"Hotel Trailer Ship Garden aso"},
+ alert:null,
+ items:[
+  {time:"08:30",desc:"出發",tags:["自駕"]},
+  {time:"09:30",desc:"上色見熊野座神社(鳥居隧道)",tags:["自駕 1hr","免費"],map:"上色見熊野座神社"},
+  {time:"11:00",desc:"阿蘇神社",tags:["自駕 20分","免費"],map:"阿蘇神社"},
+  {time:"12:30",desc:"午餐:あか牛丼専門店 ごとう屋(阿蘇本店)— 型男機長瘋狂詹姆士大推",tags:["約¥1,800/人"],map:"ごとう屋 阿蘇本店"},
+  {time:"14:00",desc:"米塚 → 草千里",tags:["自駕","免費"],map:"草千里ヶ浜 阿蘇"},
+  {time:"16:00",desc:"阿蘇火山口(視活動狀況開放)",tags:["自駕","約¥800/人"],map:"阿蘇山火口"},
+  {time:"備用",desc:"大觀峰(備用景點)",tags:["自駕","免費"],map:"大観峰 阿蘇"},
+  {time:"18:00",desc:"入住",tags:[]}
+ ]},
+{d:8,date:"7/21 (二)",title:"熊本台積電・熊本城・下通商店街",cost:14000,loc:"熊本",
+ hotel:{name:"東橫inn 熊本城通町筋",q:"東横INN熊本城通町筋"},
+ alert:null,
+ items:[
+  {time:"09:00",desc:"前往熊本(途經菊陽町)",tags:["自駕 1hr"]},
+  {time:"10:00",desc:"台積電熊本廠(JASM)外觀拍照",tags:["自駕","僅外觀,不開放進入"],map:"Haramizu, Kikuyo, Kikuchi District, Kumamoto 869-1102"},
+  {time:"10:45",desc:"前往熊本市區",tags:["自駕 30分"]},
+  {time:"11:30",desc:"熊本城(武者返石牆)",tags:["門票約¥800/人"],map:"熊本城"},
+  {time:"13:00",desc:"午餐",tags:["約¥1,200/人"]},
+  {time:"14:30",desc:"下通商店街逛街",tags:["步行"],map:"下通商店街 熊本"},
+  {time:"18:00",desc:"晚餐、入住",tags:[]}
+ ],
+ food:[
+  {name:"寿司虎 熊本菊陽店",note:"九州人氣迴轉壽司連鎖・可順路經過",map:"熊本県菊池郡菊陽町津久礼2524-2"}
+ ],
+ souvenir:[
+  {name:"茶平金幣 — 熊本城款",note:"湧々座入口/天守賣店・加藤清正款",map:"熊本城"},
+  {name:"熊本城 御城印",note:"¥300・園區內「二の丸お休み処」或「本丸お休み処」購入",map:"熊本城"}
+ ]},
+{d:9,date:"7/22 (三)",title:"八代熊本熊港・長部田海床路",cost:13000,loc:"熊本",
+ hotel:{name:"東橫inn 熊本城通町筋",q:"東横INN熊本城通町筋"},
+ alert:"長部田海床路需配合潮汐時間,建議出發前查詢當日潮汐表調整時段。",
+ items:[
+  {time:"09:00",desc:"前往八代熊本熊港",tags:["自駕 1hr","免費"],map:"くまモンポート八代"},
+  {time:"11:30",desc:"午餐",tags:["約¥1,200/人"]},
+  {time:"14:00",desc:"長部田海床路(退潮時段最佳)",tags:["自駕 1hr","免費"],map:"長部田海床路"},
+  {time:"17:00",desc:"返回熊本市區",tags:["自駕"]},
+  {time:"18:30",desc:"晚餐、入住",tags:[]}
+ ]},
+{d:10,date:"7/23 (四)",title:"島原・渡輪・長崎出島・稻佐山夜景",cost:26000,loc:"長崎",
+ hotel:{name:"LUKE廣場飯店",q:"LUKEプラザホテル 長崎"},
+ alert:null,
+ items:[
+  {time:"08:00",desc:"前往熊本港搭渡輪",tags:["自駕"]},
+  {time:"09:00",desc:"熊本港 → 島原港",tags:["⛴️ 渡輪 30分","約¥9,000(車+4人,單程)"],map:"島原港"},
+  {time:"10:00",desc:"島原市區觀光、流水素麵午餐",tags:["自駕/步行","約¥1,000/人"],map:"島原そうめん流し"},
+  {time:"13:00",desc:"前往長崎",tags:["自駕 1.5hr"]},
+  {time:"15:00",desc:"出島參觀",tags:["自駕","門票約¥520/人"],map:"出島 長崎"},
+  {time:"18:00",desc:"晚餐(長崎強棒麵)",tags:["約¥1,200/人"]},
+  {time:"19:30",desc:"稻佐山展望台(世界新三大夜景)",tags:["纜車來回約¥1,250/人"],map:"稲佐山展望台"}
+ ],
+ souvenir:[
+  {name:"熊本港⇄島原港 御船印",note:"¥300~500・依訂的船班(熊本Ferry或九商Ferry),船上商店/碼頭售票處購入",map:"島原港"},
+  {name:"島原城 御城印",note:"¥400・天守閣券賣所購入,最新國史跡版",map:"島原城"}
+ ]},
+{d:11,date:"7/24 (五)",title:"原爆和平公園・軍艦島",cost:26000,loc:"長崎",
+ hotel:{name:"東橫inn 長崎站前",q:"東横INN長崎駅前"},
+ alert:"軍艦島登島船票需提前上網預約,天候不佳可能取消登島(僅繞島),建議預留備案。",
+ items:[
+  {time:"08:30",desc:"軍艦島乘船碼頭集合(需預約上午船班)",tags:["自駕","約¥4,000~5,000/人"],map:"軍艦島上陸クルーズ乗り場"},
+  {time:"09:00",desc:"軍艦島登島行程(來回船程+島上導覽,約3小時)",tags:["天候不佳可能僅繞島"]},
+  {time:"12:30",desc:"午餐",tags:["約¥1,200/人"]},
+  {time:"14:00",desc:"長崎原爆資料館・和平公園",tags:["自駕","門票約¥200/人"],map:"長崎原爆落下中心地"},
+  {time:"17:00",desc:"返回,晚餐、入住",tags:[]}
+ ],
+ souvenir:[
+  {name:"軍艦島(やまさ海運) 御船印",note:"¥500・憑當日登島/繞島乘船券,長崎港碼頭售票窗口購入",map:"軍艦島上陸クルーズ乗り場"}
+ ]},
+{d:12,date:"7/25 (六)",title:"九十九島・日本最西端",cost:15000,loc:"佐世保",
+ hotel:{name:"東橫inn 佐世保站前",q:"東横INN佐世保駅前"},
+ alert:null,
+ items:[
+  {time:"09:00",desc:"前往佐世保",tags:["自駕 1.5hr"]},
+  {time:"11:00",desc:"九十九島遊覽船",tags:["約¥1,900/人"],map:"九十九島パールシーリゾート"},
+  {time:"13:30",desc:"午餐(佐世保漢堡)",tags:["約¥900/人"],map:"佐世保バーガー"},
+  {time:"15:00",desc:"神崎鼻公園(日本本土最西端)",tags:["自駕 40分","免費"],map:"神崎鼻公園"},
+  {time:"16:30",desc:"觀光情報中心領取極西點證明",tags:["自駕","免費"],map:"させぼ四ヶ町商店街観光案内所"},
+  {time:"18:00",desc:"晚餐、入住",tags:[]}
+ ],
+ souvenir:[
+  {name:"茶平金幣 — 九十九島款",note:"海きらら附設賣店・珍珠女王號遊覽船限定款",map:"九十九島水族館 海きらら"},
+  {name:"九十九島遊覽船 御船印",note:"¥1,000・共2款(珍珠女王號/珍珠三叉戟號各¥500),拼起來是完整島影背景",map:"九十九島パールシーリゾート"}
+ ]},
+{d:13,date:"7/26 (日)",title:"柳川遊船・太宰府天滿宮・還車",cost:16000,loc:"太宰府",
+ hotel:{name:"Best Western Plus 福岡天神南",q:"Best Western Plus 福岡天神南"},
+ alert:"還車:Budget租車 博多駅前店(福岡市博多区博多駅前1丁目22-1,092-418-1107),訂單時間為18:00,記得檢查是否有刮傷、確認油量加滿,避免額外收費。梅枝餅、一蘭五角碗紀念可視現場時間彈性安排,不特別排入時間軸。",
+ items:[
+  {time:"08:30",desc:"前往柳川",tags:["自駕 1.5hr"]},
+  {time:"10:00",desc:"柳川遊船",tags:["約¥1,800/人"],map:"柳川川下り"},
+  {time:"12:00",desc:"午餐(鰻魚飯)",tags:["約¥2,500/人"],map:"柳川うなぎ"},
+  {time:"14:00",desc:"前往太宰府",tags:["自駕 40分"]},
+  {time:"14:30",desc:"太宰府天滿宮參拜",tags:["步行","免費"],map:"太宰府天満宮"},
+  {time:"16:00",desc:"駿河屋 GIGA福岡春日店(二手遊戲/動漫周邊)",tags:["自駕 15分","自由消費"],map:"8 Chome-1-3 Noborimachi, Kasuga, Fukuoka 816-0851"},
+  {time:"17:00",desc:"前往博多駅前店",tags:["自駕 30分"]},
+  {time:"18:00",desc:"Budget租車 博多駅前店還車(訂單時間)",tags:["自駕"],map:"福岡市博多区博多駅前1丁目22-1"},
+  {time:"18:30",desc:"晚餐、回飯店",tags:["步行/地鐵"]}
+ ]},
+{d:14,date:"7/27 (一)",title:"糸島海景・LaLaport福岡鋼彈基地",cost:15000,loc:"糸島",
+ hotel:{name:"Best Western Plus 福岡天神南",q:"Best Western Plus 福岡天神南"},
+ alert:"7/26已還車,今天另外加租一日車(約¥5,000/日),上午取車、傍晚還車。",
+ items:[
+  {time:"09:00",desc:"取車(當日租車)",tags:["約¥5,000/日"]},
+  {time:"09:30",desc:"前往糸島",tags:["自駕 50分"]},
+  {time:"10:30",desc:"櫻井二見浦(白色鳥居/夫婦岩)",tags:["自駕","免費"],map:"櫻井二見ヶ浦"},
+  {time:"12:00",desc:"糸島海景咖啡廳午餐",tags:["約¥1,500/人"]},
+  {time:"14:30",desc:"前往 LaLaport 福岡",tags:["自駕 1hr"],map:"ららぽーと福岡"},
+  {time:"15:00",desc:"THE GUNDAM BASE FUKUOKA(1:1鋼彈立像)參觀購物",tags:["步行"],map:"THE GUNDAM BASE FUKUOKA"},
+  {time:"18:00",desc:"還車",tags:["自駕"]},
+  {time:"18:30",desc:"晚餐、回飯店",tags:["步行/地鐵"]}
+ ]},
+{d:15,date:"7/28 (二)",title:"福岡巨蛋・大濠公園・天神商圈・大名潮流街",cost:13000,loc:"天神",
+ hotel:{name:"Best Western Plus 福岡天神南",q:"Best Western Plus 福岡天神南"},
+ alert:null,
+ items:[
+  {time:"08:00",desc:"搭地鐵前往唐人町駅,步行至福岡巨蛋",tags:["🚇 地鐵+步行約10分"]},
+  {time:"08:30",desc:"みずほPayPayドーム福岡外觀參觀、拍照",tags:["免費(外觀)"],map:"みずほPayPayドーム福岡"},
+  {time:"09:30",desc:"前往大濠公園",tags:["步行/地鐵約15分"]},
+  {time:"10:00",desc:"大濠公園散步",tags:["步行","免費"],map:"大濠公園 福岡"},
+  {time:"11:30",desc:"前往藥院/白金一帶(地鐵約15分)",tags:["🚇 地鐵"]},
+  {time:"12:00",desc:"HighTide Store Fukuoka(文具選物店)",tags:["步行","自由消費","11:00開店"],map:"HighTide Store Fukuoka"},
+  {time:"13:00",desc:"午餐",tags:["約¥1,200/人"]},
+  {time:"14:30",desc:"天神百貨商圈逛街購物",tags:["步行/地鐵"],map:"天神 福岡 商店街"},
+  {time:"16:00",desc:"まんだらけ 福岡店(動漫/公仔/周邊)",tags:["步行(天神旁)","自由消費"],map:"福岡県福岡市中央区大名2丁目9-5"},
+  {time:"16:45",desc:"K-SKIT スニーカーショップ SKIT 福岡・大名店",tags:["步行(緊鄰まんだらけ)","自由消費"],map:"1 Chome-10-16 Daimyo, Chuo Ward, Fukuoka, 810-0041"},
+  {time:"18:00",desc:"屋台晚餐體驗",tags:["約¥2,000/人"],map:"天神屋台 福岡"}
+ ],
+ food:[
+  {name:"黑毛和牛 博多和牛まぶし 武藏(天神店)",note:"瘋狂詹姆士大推・三種價位和牛蓋飯",link:"https://www.youtube.com/watch?v=9OR-R1VNUIg&t=2021s",map:"福岡市中央区今泉1-22-18"},
+  {name:"Pain Stock Tenjin(パンストック天神店)",note:"網友推薦麵包店",map:"パンストック天神店"},
+  {name:"博多一風堂 大名本店",note:"推薦拉麵店",map:"一風堂大名本店 福岡"}
+ ]},
+{d:16,date:"7/29 (三)",title:"返程",cost:0,loc:"返程",
+ hotel:null,
+ alert:"機票訂位代號:EOV5TG(星宇航空 JX840/JX841)",
+ items:[
+  {time:"10:00",desc:"退房、前往機場",tags:["🚇 地鐵","約¥260/人"]},
+  {time:"11:00",desc:"機場採買伴手禮",tags:[]},
+  {time:"14:15",desc:"星宇航空 JX841 福岡(國際航廈) → 桃園",tags:["✈️ 飛機","飛行2小時30分"]},
+  {time:"15:45",desc:"抵達桃園機場第1航廈",tags:[]}
+ ]}
+];
+
+const BUDGET = [
+ {label:"住宿(15晚,實際訂單金額)",amt:"¥357,608",pct:39},
+ {label:"租車(7/15~7/26,12天,實際訂單)",amt:"¥87,960",pct:10},
+ {label:"7/27 單日加租車(估算)",amt:"約¥5,000",pct:1},
+ {label:"油費",amt:"¥35,000 ~ 45,000",pct:5},
+ {label:"高速公路過路費",amt:"¥20,000 ~ 25,000",pct:3},
+ {label:"餐飲(4人×16天)",amt:"¥250,000 ~ 300,000",pct:30},
+ {label:"景點門票/體驗",amt:"¥60,000 ~ 80,000",pct:8},
+ {label:"市區交通(地鐵/JR/巴士)",amt:"¥10,000",pct:1},
+];
+
+const PACK = [
+ {cat:"證件類",items:["護照(效期6個月以上)","機票、飯店訂單、租車確認單","高千穗峽划船預約確認信(2張,建議列印)","國際駕照+台灣駕照正本","海外旅遊保險保單","信用卡(建議2張以上)"]},
+ {cat:"3C與通訊",items:["日本上網SIM卡/WiFi機(吃到飽)","行動電源、萬國轉接頭、充電線","車用手機架"]},
+ {cat:"衣物",items:["輕便透氣快乾衣物","一件薄外套(室內冷氣強)","雨具(7月午後雷陣雨)","泳裝(如有水上活動)","好走的鞋"]},
+ {cat:"其他",items:["常備藥品(暈車藥、腸胃藥、防蚊液)","防曬用品","小孩零食/娛樂用品","環保購物袋"]}
+];
+
+// ---------- render day scroller ----------
+const scroller = document.getElementById('dayScroller');
+DAYS.forEach(day=>{
+  const chip = document.createElement('div');
+  chip.className = 'day-chip' + (day.d===1?' active':'');
+  chip.innerHTML = `<b>${day.d}</b>${day.date.split(' ')[0]}<span class="loc">${day.loc||''}</span>`;
+  chip.onclick = ()=>{
+    switchView('view-days');
+    document.querySelectorAll('.day-chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    suppressObserver = true;
+    document.getElementById('card-day-'+day.d).scrollIntoView({behavior:'smooth', block:'start'});
+    clearTimeout(window.__suppressTimer);
+    window.__suppressTimer = setTimeout(()=>{ suppressObserver = false; }, 900);
+  };
+  chip.id = 'chip-'+day.d;
+  scroller.appendChild(chip);
+});
+
+// ---------- render day cards ----------
+const daysContainer = document.getElementById('daysContainer');
+DAYS.forEach(day=>{
+  const card = document.createElement('div');
+  card.className = 'day-card';
+  card.id = 'card-day-'+day.d;
+  let html = `
+    <div class="day-card-head">
+      <div><div class="d-num">Day ${day.d}</div><div class="d-date">${day.date}</div></div>
+      <div class="d-title">${day.title}</div>
+    </div>`;
+  if(day.alert){
+    html += `<div class="alert-box">⚠️ ${day.alert}</div>`;
+  }
+  day.items.forEach(it=>{
+    html += `
+      <div class="timeline-item">
+        <div class="t-time">${it.time}</div>
+        <div class="t-body">
+          <div class="t-desc">${it.desc}</div>
+          <div class="t-meta">
+            ${it.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+            ${it.map ? mapBtn(it.map) : ''}
+          </div>
+        </div>
+      </div>`;
+  });
+  if(day.food && day.food.length){
+    html += `<div style="margin-top:4px;padding-top:10px;border-top:1px solid var(--divider);">
+      <div style="font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.5px;margin-bottom:8px;">🍽 口袋美食清單</div>`;
+    day.food.forEach(f=>{
+      html += `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;">
+          <div style="font-size:12.5px;color:var(--text);line-height:1.4;">
+            <span style="font-weight:600;">${f.name}</span>
+            ${f.note ? `<br><span style="color:var(--text-tertiary);font-size:11px;">${f.note}</span>` : ''}
+            ${f.link ? `<br><a href="${f.link}" target="_blank" rel="noopener" style="color:var(--accent);font-size:11px;font-weight:600;">▶ 推薦影片</a>` : ''}
+          </div>
+          ${f.map ? mapBtn(f.map) : ''}
+        </div>`;
+    });
+    html += `</div>`;
+  }
+  if(day.souvenir && day.souvenir.length){
+    html += `<div style="margin-top:4px;padding-top:10px;border-top:1px solid var(--divider);">
+      <div style="font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.5px;margin-bottom:8px;">🎁 紀念品</div>`;
+    day.souvenir.forEach(s=>{
+      html += `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;">
+          <div style="font-size:12.5px;color:var(--text);line-height:1.4;">
+            <span style="font-weight:600;">${s.name}</span>
+            ${s.note ? `<br><span style="color:var(--text-tertiary);font-size:11px;">${s.note}</span>` : ''}
+          </div>
+          ${s.map ? mapBtn(s.map) : ''}
+        </div>`;
+    });
+    html += `</div>`;
+  }
+  if(day.hotel){
+    html += `
+      <div class="day-footer">
+        <a class="hotel-link" href="${mapUrl(day.hotel.q)}" target="_blank" rel="noopener">🏨 ${day.hotel.name}</a>
+        <span class="cost">約 ¥${day.cost.toLocaleString()}</span>
+      </div>`;
+  } else if(day.cost){
+    html += `<div class="day-footer"><span></span><span class="cost">約 ¥${day.cost.toLocaleString()}</span></div>`;
+  }
+  card.innerHTML = html;
+  daysContainer.appendChild(card);
+});
+
+// ---------- highlight active day chip on scroll ----------
+let suppressObserver = false;
+const observer = new IntersectionObserver((entries)=>{
+  if(suppressObserver) return;
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id = e.target.id.replace('card-day-','');
+      document.querySelectorAll('.day-chip').forEach(c=>c.classList.remove('active'));
+      const chip = document.getElementById('chip-'+id);
+      if(chip){ chip.classList.add('active'); chip.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); }
+    }
+  });
+}, {rootMargin:"-40% 0px -50% 0px"});
+DAYS.forEach(day=>observer.observe(document.getElementById('card-day-'+day.d)));
+
+// ---------- stay tab ----------
+const stayContainer = document.getElementById('stayContainer');
+let stayHtml = '';
+let prevHotel = null, nightsCount = 0, startDay=null;
+const stayList = [];
+DAYS.forEach(day=>{
+  if(!day.hotel) return;
+  if(prevHotel && prevHotel.name === day.hotel.name){
+    nightsCount++;
+  } else {
+    if(prevHotel) stayList.push({...prevHotel, nights:nightsCount, start:startDay});
+    prevHotel = day.hotel; nightsCount = 1; startDay = day.d;
+  }
+});
+if(prevHotel) stayList.push({...prevHotel, nights:nightsCount, start:startDay});
+stayList.forEach(s=>{
+  stayHtml += `
+    <div class="stay-row">
+      <div>
+        <div class="stay-name">🏨 ${s.name}</div>
+        <div class="stay-nights">Day ${s.start} 起,共 ${s.nights} 晚</div>
+      </div>
+      ${mapBtn(s.q)}
+    </div>`;
+});
+stayContainer.innerHTML = '<h3>住宿一覽</h3>' + stayHtml;
+
+// ---------- pack tab ----------
+const packContainer = document.getElementById('packContainer');
+let packHtml = '<h3>🎒 行李清單</h3>';
+PACK.forEach(cat=>{
+  packHtml += `<div class="pack-cat"><h4>${cat.cat}</h4>`;
+  cat.items.forEach((it,idx)=>{
+    const id = cat.cat+'-'+idx;
+    packHtml += `
+      <label class="pack-item" for="${id}">
+        <input type="checkbox" id="${id}" onchange="this.closest('.pack-item').classList.toggle('checked', this.checked)">
+        <span>${it}</span>
+      </label>`;
+  });
+  packHtml += `</div>`;
+});
+packContainer.innerHTML = packHtml;
+
+// ---------- budget tab ----------
+const budgetContainer = document.getElementById('budgetContainer');
+let budgetHtml = '<h3>💰 全程預估花費(4人)</h3>';
+BUDGET.forEach(b=>{
+  budgetHtml += `
+    <div class="budget-row"><span>${b.label}</span><span>${b.amt}</span></div>
+    <div class="bar-wrap"><div class="bar-fill" style="width:${b.pct*2.5}%"></div></div>`;
+});
+budgetHtml += `<div class="budget-total"><span>合計預估</span><span>¥825,000 ~ 910,000</span></div>`;
+budgetContainer.innerHTML = budgetHtml;
+
+const dailyList = document.getElementById('dailyBudgetList');
+DAYS.forEach(day=>{
+  if(!day.cost) return;
+  dailyList.innerHTML += `<div class="budget-row"><span>Day ${day.d}　${day.title}</span><span>¥${day.cost.toLocaleString()}</span></div>`;
+});
+
+// ---------- bottom nav switching ----------
+function switchView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('active', b.dataset.view===id));
+  window.scrollTo({top:0, behavior:'instant'});
+}
+document.getElementById('bottomNav').addEventListener('click', (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  switchView(btn.dataset.view);
+});
+</script>
+</body>
+</html>
